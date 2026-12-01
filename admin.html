@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BK Moto Admin</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#f4f4f4;color:#111}
+header{background:#0f2438;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+main{padding:16px;max-width:900px;margin:0 auto}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h2{margin:0 0 12px;font-size:20px}
+input,button{font:inherit;padding:10px;border-radius:8px;border:1px solid #ccc;margin:4px 0;box-sizing:border-box;width:100%}
+button{background:#ee7424;border:0;color:#000;font-weight:600;cursor:pointer;width:auto;padding:10px 16px}
+button.sec{background:#e5e5e5}
+button.del{background:#f5c6c6}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row input{flex:1;min-width:120px;width:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid #eee;padding:8px;text-align:left}
+.msg{margin-top:8px;font-size:14px;color:#b00}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <b>BK Moto · Admin</b>
+  <button class="sec hidden" id="logoutBtn" onclick="logout()">Déconnexion</button>
+</header>
+<main>
+  <div id="loginView" class="card">
+    <h2>Connexion</h2>
+    <input id="email" type="email" placeholder="Email" autocomplete="username">
+    <input id="password" type="password" placeholder="Mot de passe" autocomplete="current-password">
+    <button onclick="login()">Se connecter</button>
+    <div id="loginMsg" class="msg"></div>
+  </div>
+
+  <div id="adminView" class="hidden">
+    <div class="card">
+      <h2>Motos</h2>
+      <div id="bikesList"></div>
+      <h2 style="margin-top:20px">Ajouter une moto</h2>
+      <div class="row">
+        <input id="newName" placeholder="Nom (ex: Cappuccino Tiamo)">
+        <input id="newColor" placeholder="Couleur">
+        <button onclick="addBike()">Ajouter</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Clients</h2>
+      <div class="row">
+        <input id="cName" placeholder="Nom complet">
+        <input id="cPhone" placeholder="Téléphone">
+        <input id="cEmail" placeholder="Email">
+        <button onclick="addClient()">Ajouter client</button>
+      </div>
+      <div id="clientsList"></div>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const SUPABASE_URL = 'https://gotovcrdworudfktjyqw.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_seoYFrLztp6BgXKn5riEK-w_JWbOzQsR';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function login() {
+  const { error } = await sb.auth.signInWithPassword({
+    email: $('email').value.trim(),
+    password: $('password').value
+  });
+  if (error) { $('loginMsg').textContent = 'Erreur : ' + error.message; return; }
+  showAdmin();
+}
+
+async function logout() {
+  await sb.auth.signOut();
+  location.reload();
+}
+
+async function showAdmin() {
+  const { data } = await sb.auth.getSession();
+  if (!data.session) return;
+  $('loginView').classList.add('hidden');
+  $('adminView').classList.remove('hidden');
+  $('logoutBtn').classList.remove('hidden');
+  loadBikes();
+  loadClients();
+}
+
+/* ---------- MOTOS + PRIX ---------- */
+async function loadBikes() {
+  const { data: bikes, error } = await sb
+    .from('bikes')
+    .select('*, prices(*)')
+    .order('sort_order');
+  if (error) { $('bikesList').textContent = error.message; return; }
+
+  $('bikesList').innerHTML = bikes.length
+    ? bikes.map(b => {
+        const prices = (b.prices || []).slice().sort((x, y) => x.min_days - y.min_days);
+        return `
+        <div class="card" style="box-shadow:none;border:1px solid #eee">
+          <div class="row">
+            <input id="name-${b.id}" value="${esc(b.name)}">
+            <input id="color-${b.id}" value="${esc(b.color)}">
+            <label><input type="checkbox" id="active-${b.id}" ${b.active ? 'checked' : ''} style="width:auto"> actif</label>
+            <button onclick="saveBike('${b.id}')">Enregistrer</button>
+            <button class="del" onclick="deleteBike('${b.id}')">Supprimer</button>
+          </div>
+          <table style="margin-top:10px">
+            <tr><th>Min jours</th><th>Max jours</th><th>Prix MAD/jour</th><th></th></tr>
+            ${prices.map(p => `
+              <tr>
+                <td>${p.min_days}</td>
+                <td>${p.max_days ?? '∞'}</td>
+                <td>${p.price_mad}</td>
+                <td><button class="del" onclick="deletePrice('${p.id}')">X</button></td>
+              </tr>`).join('')}
+          </table>
+          <div class="row" style="margin-top:10px">
+            <input id="pmin-${b.id}" type="number" placeholder="Min jours">
+            <input id="pmax-${b.id}" type="number" placeholder="Max jours (vide = ∞)">
+            <input id="pprice-${b.id}" type="number" placeholder="Prix MAD">
+            <button class="sec" onclick="addPrice('${b.id}')">Ajouter prix</button>
+          </div>
+        </div>`;
+      }).join('')
+    : '<p>Aucune moto pour l\'instant.</p>';
+}
+
+async function addBike() {
+  const name = $('newName').value.trim();
+  if (!name) return;
+  const { error } = await sb.from('bikes').insert({ name, color: $('newColor').value.trim() });
+  if (error) return alert(error.message);
+  $('newName').value = '';
+  $('newColor').value = '';
+  loadBikes();
+}
+
+async function saveBike(id) {
+  const { error } = await sb.from('bikes').update({
+    name: $('name-' + id).value.trim(),
+    color: $('color-' + id).value.trim(),
+    active: $('active-' + id).checked
+  }).eq('id', id);
+  alert(error ? error.message : 'Enregistré');
+}
+
+async function deleteBike(id) {
+  if (!confirm('Supprimer cette moto et ses prix ?')) return;
+  const { error } = await sb.from('bikes').delete().eq('id', id);
+  if (error) alert(error.message);
+  loadBikes();
+}
+
+async function addPrice(bikeId) {
+  const min = parseInt($('pmin-' + bikeId).value, 10);
+  const price = parseInt($('pprice-' + bikeId).value, 10);
+  const maxRaw = $('pmax-' + bikeId).value;
+  const max = maxRaw ? parseInt(maxRaw, 10) : null;
+  if (!min || !price) return alert('Min jours et prix sont obligatoires');
+  const { error } = await sb.from('prices').insert({
+    bike_id: bikeId, min_days: min, max_days: max, price_mad: price
+  });
+  if (error) return alert(error.message);
+  loadBikes();
+}
+
+async function deletePrice(id) {
+  const { error } = await sb.from('prices').delete().eq('id', id);
+  if (error) alert(error.message);
+  loadBikes();
+}
+
+/* ---------- CLIENTS ---------- */
+async function loadClients() {
+  const { data, error } = await sb
+    .from('clients')
+    .select('*')
+    .order('created_at', { ascending: false });
+  if (error) { $('clientsList').textContent = error.message; return; }
+
+  $('clientsList').innerHTML = `
+    <table style="margin-top:12px">
+      <tr><th>Nom</th><th>Téléphone</th><th>Email</th><th></th></tr>
+      ${data.map(c => `
+        <tr>
+          <td>${esc(c.full_name)}</td>
+          <td>${esc(c.phone)}</td>
+          <td>${esc(c.email)}</td>
+          <td><button class="del" onclick="deleteClient('${c.id}')">X</button></td>
+        </tr>`).join('')}
+    </table>`;
+}
+
+async function addClient() {
+  const full_name = $('cName').value.trim();
+  if (!full_name) return;
+  const { error } = await sb.from('clients').insert({
+    full_name,
+    phone: $('cPhone').value.trim(),
+    email: $('cEmail').value.trim()
+  });
+  if (error) return alert(error.message);
+  $('cName').value = '';
+  $('cPhone').value = '';
+  $('cEmail').value = '';
+  loadClients();
+}
+
+async function deleteClient(id) {
+  if (!confirm('Supprimer ce client ?')) return;
+  const { error } = await sb.from('clients').delete().eq('id', id);
+  if (error) alert(error.message);
+  loadClients();
+}
+
+showAdmin();
+</script>
+</body>
+</html>
