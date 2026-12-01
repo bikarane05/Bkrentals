@@ -50,6 +50,22 @@ td,th{border-bottom:1px solid #eee;padding:8px;text-align:left}
     </div>
 
     <div class="card">
+      <h2>Réservations (manuel)</h2>
+      <div class="row">
+        <input id="bName" placeholder="Nom du client">
+        <select id="bBike" style="flex:1;min-width:120px;padding:10px;border-radius:8px;border:1px solid #ccc"></select>
+      </div>
+      <div class="row">
+        <input id="bStart" type="date">
+        <input id="bDays" type="number" min="1" placeholder="Nombre de jours">
+        <input id="bPaid" type="number" min="0" placeholder="Montant payé (MAD)">
+        <button onclick="addBooking()">Ajouter</button>
+      </div>
+      <div id="bookingsSummary" class="msg" style="color:#111;font-weight:600"></div>
+      <div id="bookingsList"></div>
+    </div>
+
+    <div class="card">
       <h2>Clients</h2>
       <div class="row">
         <input id="cName" placeholder="Nom complet">
@@ -93,6 +109,8 @@ async function showAdmin() {
   $('logoutBtn').classList.remove('hidden');
   loadBikes();
   loadClients();
+  loadBikeOptions();
+  loadBookings();
 }
 
 /* ---------- MOTOS + PRIX ---------- */
@@ -222,6 +240,80 @@ async function deleteClient(id) {
   const { error } = await sb.from('clients').delete().eq('id', id);
   if (error) alert(error.message);
   loadClients();
+}
+
+/* ---------- RÉSERVATIONS MANUELLES ---------- */
+async function loadBikeOptions() {
+  const { data } = await sb.from('bikes').select('id, name').order('sort_order');
+  $('bBike').innerHTML = '<option value="">— moto (optionnel) —</option>' +
+    (data || []).map(b => `<option value="${b.id}">${esc(b.name)}</option>`).join('');
+}
+
+async function loadBookings() {
+  const { data, error } = await sb
+    .from('bookings')
+    .select('id, client_name, start_date, days, paid_mad, bikes(name)')
+    .order('start_date', { ascending: false });
+  if (error) { $('bookingsList').textContent = error.message; return; }
+
+  const rows = data || [];
+  const ym = new Date().toISOString().slice(0, 7);
+  const monthRows = rows.filter(r => (r.start_date || '').slice(0, 7) === ym);
+  const sum = a => a.reduce((t, r) => t + (r.paid_mad || 0), 0);
+  const days = a => a.reduce((t, r) => t + (r.days || 0), 0);
+
+  $('bookingsSummary').textContent =
+    `Ce mois : ${monthRows.length} location(s), ${days(monthRows)} jour(s), encaissé ${sum(monthRows)} MAD. ` +
+    `Total général : ${rows.length} location(s), ${sum(rows)} MAD.`;
+
+  $('bookingsList').innerHTML = `
+    <table style="margin-top:12px">
+      <tr><th>Début</th><th>Client</th><th>Moto</th><th>Jours</th><th>Payé</th><th></th></tr>
+      ${rows.map(r => `
+        <tr>
+          <td>${esc(r.start_date)}</td>
+          <td>${esc(r.client_name)}</td>
+          <td>${esc(r.bikes?.name)}</td>
+          <td>${r.days ?? ''}</td>
+          <td>${r.paid_mad ?? ''}</td>
+          <td><button class="del" onclick="deleteBooking('${r.id}')">X</button></td>
+        </tr>`).join('')}
+    </table>`;
+}
+
+async function addBooking() {
+  const client_name = $('bName').value.trim();
+  const start = $('bStart').value;
+  const days = parseInt($('bDays').value, 10);
+  const paid = parseInt($('bPaid').value, 10);
+  if (!client_name || !start || !days) return alert('Nom, date de début et nombre de jours sont obligatoires');
+
+  const end = new Date(start + 'T12:00:00');
+  end.setDate(end.getDate() + days);
+  const end_date = end.toISOString().slice(0, 10);
+
+  const { error } = await sb.from('bookings').insert({
+    client_name,
+    bike_id: $('bBike').value || null,
+    start_date: start,
+    end_date,
+    days,
+    paid_mad: isNaN(paid) ? 0 : paid,
+    status: 'confirmed'
+  });
+  if (error) return alert(error.message);
+
+  $('bName').value = '';
+  $('bDays').value = '';
+  $('bPaid').value = '';
+  loadBookings();
+}
+
+async function deleteBooking(id) {
+  if (!confirm('Supprimer cette réservation ?')) return;
+  const { error } = await sb.from('bookings').delete().eq('id', id);
+  if (error) alert(error.message);
+  loadBookings();
 }
 
 showAdmin();
