@@ -4,79 +4,173 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>BK Moto Admin</title>
+<title>BK Moto · Flotte</title>
 <style>
-body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#f4f4f4;color:#111}
-header{background:#0f2438;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
-main{padding:16px;max-width:900px;margin:0 auto}
-.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-h2{margin:0 0 12px;font-size:20px}
-input,button{font:inherit;padding:10px;border-radius:8px;border:1px solid #ccc;margin:4px 0;box-sizing:border-box;width:100%}
-button{background:#ee7424;border:0;color:#000;font-weight:600;cursor:pointer;width:auto;padding:10px 16px}
-button.sec{background:#e5e5e5}
-button.del{background:#f5c6c6}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:#eef3f9;color:#1d2a3a}
+.hero{background:linear-gradient(135deg,#4a9ad6,#2c639c);color:#fff;border-radius:20px;margin:16px auto;max-width:720px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:54px;height:54px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:28px}
+.hero h1{margin:0;font-size:22px;letter-spacing:.5px}
+.hero small{letter-spacing:3px;opacity:.85;font-size:10px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 40px}
+.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 2px 10px rgba(30,60,100,.08)}
+.card h2{margin:0 0 14px;font-size:19px;color:#2c639c}
+label{display:block;color:#3a86c6;font-weight:700;font-size:14px;margin:12px 0 6px}
+input,select{width:100%;padding:12px;border-radius:12px;border:1.5px solid #d3dbe7;background:#f8fafc;font:inherit;font-size:15px;color:#1d2a3a}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.row input{flex:1;min-width:120px;width:auto}
+.row>*{flex:1;min-width:120px}
+.btn{padding:14px;border-radius:14px;border:0;font-weight:700;font-size:16px;cursor:pointer;width:100%;margin-top:14px}
+.btn-p{background:#3a86c6;color:#fff}
+.btn-s{background:#eef2f7;color:#334}
+.btn-o{background:#ee7424;color:#000;width:auto;padding:10px 16px;border-radius:12px;font-size:14px;margin:0}
+.btn-d{background:#f5c6c6;color:#000;width:auto;padding:8px 12px;font-size:13px;border-radius:10px;margin:0}
+.btn-g{background:#e8eef6;color:#2c639c;width:auto;padding:8px 14px;font-size:18px;border-radius:10px;margin:0}
+.btn-out{background:rgba(255,255,255,.2);color:#fff;width:auto;padding:8px 12px;border-radius:10px;font-size:13px;margin:0;border:1px solid rgba(255,255,255,.4)}
+.total{margin-top:12px;font-weight:700;color:#2c639c;font-size:15px}
+.msg{font-size:14px;color:#b00;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.stat{border:1.5px solid #e3e9f2;border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px}
+.stat span{color:#667;font-size:13px}
+.ca{background:#e4f1fc;border:1.5px solid #bfe0f7;border-radius:14px;padding:16px;text-align:center}
+.ca b{font-size:28px;color:#1d4f80;display:block}
+.ca span{color:#2c639c;font-size:14px}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cal-h h3{margin:0;color:#3a86c6;font-size:20px}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;margin:10px 0 14px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .dh{text-align:center;font-weight:700;color:#6a7a90;font-size:13px;padding:4px}
+.day{border-radius:12px;min-height:56px;padding:6px;font-weight:700;font-size:15px;border:1.5px solid}
+.day small{display:block;font-weight:500;font-size:11px;color:#556;margin-top:2px}
+.g{background:#f0fbf3;border-color:#bfe9c9}
+.y{background:#fdf6df;border-color:#f1dc8a}
+.r{background:#fde6e6;border-color:#f3a9a9}
 table{width:100%;border-collapse:collapse;font-size:14px}
-td,th{border-bottom:1px solid #eee;padding:8px;text-align:left}
-.msg{margin-top:8px;font-size:14px;color:#b00}
-.hidden{display:none}
+td,th{border-bottom:1px solid #eef1f5;padding:8px;text-align:left;vertical-align:middle}
+.item{border:1px solid #e3e9f2;border-radius:14px;padding:12px;margin-bottom:12px}
+.hidden{display:none!important}
+.login{max-width:380px;margin:60px auto;padding:0 16px}
+@media(max-width:480px){.grid2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}.stat b{font-size:20px}}
 </style>
 </head>
 <body>
-<header>
-  <b>BK Moto · Admin</b>
-  <button class="sec hidden" id="logoutBtn" onclick="logout()">Déconnexion</button>
-</header>
-<main>
-  <div id="loginView" class="card">
-    <h2>Connexion</h2>
-    <input id="email" type="email" placeholder="Email" autocomplete="username">
-    <input id="password" type="password" placeholder="Mot de passe" autocomplete="current-password">
-    <button onclick="login()">Se connecter</button>
+
+<!-- LOGIN -->
+<div id="loginView" class="login">
+  <div class="card">
+    <div class="brand" style="margin-bottom:14px"><div class="logo">🛵</div><div><h1 style="margin:0;color:#2c639c;font-size:22px">BK MOTO</h1><small style="letter-spacing:3px;color:#3a86c6;font-size:10px">FLOTTE & ANTI-DOUBLON</small></div></div>
+    <label>Email</label>
+    <input id="email" type="email" autocomplete="username">
+    <label>Mot de passe</label>
+    <input id="password" type="password" autocomplete="current-password">
+    <button class="btn btn-p" onclick="login()">Se connecter</button>
     <div id="loginMsg" class="msg"></div>
   </div>
+</div>
 
-  <div id="adminView" class="hidden">
+<!-- APP -->
+<div id="appView" class="hidden">
+  <div class="hero">
+    <div class="brand">
+      <div class="logo">🛵</div>
+      <div><h1>BK MOTO</h1><small>FLOTTE & ANTI-DOUBLON</small></div>
+    </div>
+    <button class="btn-out" onclick="logout()">Déconnexion</button>
+  </div>
+
+  <div class="wrap">
+
+    <!-- NOUVELLE RÉSERVATION -->
     <div class="card">
-      <h2>Motos</h2>
-      <div id="bikesList"></div>
-      <h2 style="margin-top:20px">Ajouter une moto</h2>
-      <div class="row">
-        <input id="newName" placeholder="Nom (ex: Cappuccino Tiamo)">
-        <input id="newColor" placeholder="Couleur">
-        <button onclick="addBike()">Ajouter</button>
+      <h2>Nouvelle réservation</h2>
+      <div class="grid2">
+        <div><label>Nom</label><input id="bNom" placeholder="Ex. Hhhh"></div>
+        <div><label>Prénom</label><input id="bPrenom" placeholder="Ex. Bbb"></div>
       </div>
+      <div class="grid2">
+        <div><label>Sélectionner la moto</label><select id="bBike" onchange="updateTotal(true)"></select></div>
+        <div><label>Téléphone</label><input id="bPhone" placeholder="Ex. 06xxxxxxxx"></div>
+      </div>
+      <label>Prix / jour (DH) — automatique selon la durée</label>
+      <input id="bPrix" type="number" min="0" placeholder="Ex. 260" oninput="updateTotal(false)">
+      <div class="grid2">
+        <div><label>Date de départ</label><input id="bStart" type="date" onchange="updateTotal(true)"></div>
+        <div><label>Date de retour prévu</label><input id="bEnd" type="date" onchange="updateTotal(true)"></div>
+      </div>
+      <label>Montant payé (DH)</label>
+      <input id="bPaid" type="number" min="0" placeholder="Ex. 1000">
+      <div id="bTotal" class="total"></div>
+      <div class="grid2">
+        <button class="btn btn-s" onclick="resetForm()">Nouveau / Vider</button>
+        <button class="btn btn-p" onclick="addBooking()">Enregistrer</button>
+      </div>
+      <div id="bMsg" class="msg"></div>
     </div>
 
+    <!-- RÉSUMÉ -->
     <div class="card">
-      <h2>Réservations (manuel)</h2>
-      <div class="row">
-        <input id="bName" placeholder="Nom du client">
-        <select id="bBike" style="flex:1;min-width:120px;padding:10px;border-radius:8px;border:1px solid #ccc"></select>
+      <h2>Résumé</h2>
+      <div class="stats">
+        <div class="stat"><b id="sTotal">0</b><span>Total locations</span></div>
+        <div class="stat"><b id="sEnCours" style="color:#3a86c6">0</b><span>En cours</span></div>
+        <div class="stat"><b id="sTerm" style="color:#667">0</b><span>Terminées</span></div>
       </div>
-      <div class="row">
-        <input id="bStart" type="date">
-        <input id="bDays" type="number" min="1" placeholder="Nombre de jours">
-        <input id="bPaid" type="number" min="0" placeholder="Montant payé (MAD)">
-        <button onclick="addBooking()">Ajouter</button>
+      <div class="ca"><b id="sCA">0 DH</b><span>Chiffre d'affaires total prévu</span></div>
+      <div id="sPaid" class="total" style="text-align:center;margin-top:10px"></div>
+    </div>
+
+    <!-- CALENDRIER -->
+    <div class="card">
+      <div class="cal-h">
+        <button class="btn-g" onclick="changeMonth(-1)">&lt;</button>
+        <h3 id="calTitle"></h3>
+        <button class="btn-g" onclick="changeMonth(1)">&gt;</button>
       </div>
-      <div id="bookingsSummary" class="msg" style="color:#111;font-weight:600"></div>
+      <div class="legend">
+        <span><i class="dot" style="background:#5ec46a"></i>Tous dispo</span>
+        <span><i class="dot" style="background:#e4b53a"></i>Partiel</span>
+        <span><i class="dot" style="background:#e15757"></i>Complet (tout pris)</span>
+      </div>
+      <div id="calGrid" class="cal"></div>
+    </div>
+
+    <!-- LISTE DES RÉSERVATIONS -->
+    <div class="card">
+      <h2>Réservations</h2>
       <div id="bookingsList"></div>
     </div>
 
+    <!-- MOTOS & PRIX -->
+    <div class="card">
+      <h2>Motos & prix</h2>
+      <div id="bikesList"></div>
+      <label>Ajouter une moto</label>
+      <div class="row">
+        <input id="newName" placeholder="Nom (ex: Austin Rebecca S)">
+        <input id="newColor" placeholder="Couleur">
+        <button class="btn-o" onclick="addBike()">Ajouter</button>
+      </div>
+    </div>
+
+    <!-- CLIENTS -->
     <div class="card">
       <h2>Clients</h2>
-      <div class="row">
+      <div class="grid2">
         <input id="cName" placeholder="Nom complet">
         <input id="cPhone" placeholder="Téléphone">
+      </div>
+      <div class="row" style="margin-top:8px">
         <input id="cEmail" placeholder="Email">
-        <button onclick="addClient()">Ajouter client</button>
+        <button class="btn-o" onclick="addClient()">Ajouter client</button>
       </div>
       <div id="clientsList"></div>
     </div>
+
   </div>
-</main>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
@@ -86,72 +180,86 @@ const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const todayISO = () => new Date().toLocaleDateString('sv-SE');
+const daysBetween = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
 
+let state = { bikes: [], bookings: [], month: new Date() };
+
+/* ---------- AUTH ---------- */
 async function login() {
   const { error } = await sb.auth.signInWithPassword({
-    email: $('email').value.trim(),
-    password: $('password').value
+    email: $('email').value.trim(), password: $('password').value
   });
   if (error) { $('loginMsg').textContent = 'Erreur : ' + error.message; return; }
-  showAdmin();
+  showApp();
 }
+async function logout() { await sb.auth.signOut(); location.reload(); }
 
-async function logout() {
-  await sb.auth.signOut();
-  location.reload();
-}
-
-async function showAdmin() {
+async function showApp() {
   const { data } = await sb.auth.getSession();
   if (!data.session) return;
   $('loginView').classList.add('hidden');
-  $('adminView').classList.remove('hidden');
-  $('logoutBtn').classList.remove('hidden');
-  loadBikes();
-  loadClients();
-  loadBikeOptions();
-  loadBookings();
+  $('appView').classList.remove('hidden');
+  refreshAll();
 }
 
-/* ---------- MOTOS + PRIX ---------- */
-async function loadBikes() {
-  const { data: bikes, error } = await sb
-    .from('bikes')
-    .select('*, prices(*)')
-    .order('sort_order');
-  if (error) { $('bikesList').textContent = error.message; return; }
+async function refreshAll() {
+  await loadBikes();
+  await loadBookings();
+  await loadClients();
+  renderCalendar();
+  renderStats();
+}
 
-  $('bikesList').innerHTML = bikes.length
-    ? bikes.map(b => {
-        const prices = (b.prices || []).slice().sort((x, y) => x.min_days - y.min_days);
-        return `
-        <div class="card" style="box-shadow:none;border:1px solid #eee">
-          <div class="row">
-            <input id="name-${b.id}" value="${esc(b.name)}">
-            <input id="color-${b.id}" value="${esc(b.color)}">
-            <label><input type="checkbox" id="active-${b.id}" ${b.active ? 'checked' : ''} style="width:auto"> actif</label>
-            <button onclick="saveBike('${b.id}')">Enregistrer</button>
-            <button class="del" onclick="deleteBike('${b.id}')">Supprimer</button>
-          </div>
-          <table style="margin-top:10px">
-            <tr><th>Min jours</th><th>Max jours</th><th>Prix MAD/jour</th><th></th></tr>
-            ${prices.map(p => `
-              <tr>
-                <td>${p.min_days}</td>
-                <td>${p.max_days ?? '∞'}</td>
-                <td>${p.price_mad}</td>
-                <td><button class="del" onclick="deletePrice('${p.id}')">X</button></td>
-              </tr>`).join('')}
-          </table>
-          <div class="row" style="margin-top:10px">
-            <input id="pmin-${b.id}" type="number" placeholder="Min jours">
-            <input id="pmax-${b.id}" type="number" placeholder="Max jours (vide = ∞)">
-            <input id="pprice-${b.id}" type="number" placeholder="Prix MAD">
-            <button class="sec" onclick="addPrice('${b.id}')">Ajouter prix</button>
-          </div>
-        </div>`;
-      }).join('')
-    : '<p>Aucune moto pour l\'instant.</p>';
+/* ---------- MOTOS & PRIX ---------- */
+function rateFor(bike, days) {
+  if (!bike || !bike.prices || !bike.prices.length || !days) return 0;
+  const t = bike.prices.slice().sort((a, b) => a.min_days - b.min_days);
+  let found = 0;
+  t.forEach(x => {
+    if (days >= x.min_days && (x.max_days == null || days <= x.max_days)) found = x.price_mad;
+  });
+  return found;
+}
+
+async function loadBikes() {
+  const { data, error } = await sb.from('bikes')
+    .select('*, prices(*)').order('sort_order');
+  if (error) { $('bikesList').textContent = error.message; return; }
+  state.bikes = data || [];
+
+  // liste déroulante du formulaire (motos actives)
+  const active = state.bikes.filter(b => b.active);
+  $('bBike').innerHTML = '<option value="">-- Choisir moto --</option>' +
+    active.map(b => `<option value="${b.id}">${esc(b.name)}</option>`).join('');
+
+  $('bikesList').innerHTML = state.bikes.length ? state.bikes.map(b => {
+    const prices = (b.prices || []).slice().sort((x, y) => x.min_days - y.min_days);
+    return `
+    <div class="item">
+      <div class="row">
+        <input id="name-${b.id}" value="${esc(b.name)}">
+        <input id="color-${b.id}" value="${esc(b.color)}">
+      </div>
+      <div class="row" style="margin-top:8px">
+        <label style="margin:0;display:flex;align-items:center;gap:6px;flex:none"><input type="checkbox" id="active-${b.id}" ${b.active ? 'checked' : ''} style="width:auto"> actif</label>
+        <button class="btn-o" onclick="saveBike('${b.id}')">Enregistrer</button>
+        <button class="btn-d" onclick="deleteBike('${b.id}')">Supprimer</button>
+      </div>
+      <table style="margin-top:10px">
+        <tr><th>Min j.</th><th>Max j.</th><th>MAD/jour</th><th></th></tr>
+        ${prices.map(p => `
+          <tr><td>${p.min_days}</td><td>${p.max_days ?? '∞'}</td><td>${p.price_mad}</td>
+          <td><button class="btn-d" onclick="deletePrice('${p.id}')">X</button></td></tr>`).join('')}
+      </table>
+      <div class="row" style="margin-top:10px">
+        <input id="pmin-${b.id}" type="number" placeholder="Min jours">
+        <input id="pmax-${b.id}" type="number" placeholder="Max (vide=∞)">
+        <input id="pprice-${b.id}" type="number" placeholder="Prix MAD">
+        <button class="btn-g" style="font-size:13px;padding:10px" onclick="addPrice('${b.id}')">+ prix</button>
+      </div>
+    </div>`;
+  }).join('') : '<p>Aucune moto pour l\'instant.</p>';
 }
 
 async function addBike() {
@@ -159,82 +267,191 @@ async function addBike() {
   if (!name) return;
   const { error } = await sb.from('bikes').insert({ name, color: $('newColor').value.trim() });
   if (error) return alert(error.message);
-  $('newName').value = '';
-  $('newColor').value = '';
-  loadBikes();
+  $('newName').value = ''; $('newColor').value = '';
+  refreshAll();
 }
-
 async function saveBike(id) {
   const { error } = await sb.from('bikes').update({
     name: $('name-' + id).value.trim(),
     color: $('color-' + id).value.trim(),
     active: $('active-' + id).checked
   }).eq('id', id);
-  alert(error ? error.message : 'Enregistré');
+  if (error) alert(error.message); else { alert('Enregistré'); refreshAll(); }
 }
-
 async function deleteBike(id) {
   if (!confirm('Supprimer cette moto et ses prix ?')) return;
   const { error } = await sb.from('bikes').delete().eq('id', id);
   if (error) alert(error.message);
-  loadBikes();
+  refreshAll();
 }
-
 async function addPrice(bikeId) {
   const min = parseInt($('pmin-' + bikeId).value, 10);
   const price = parseInt($('pprice-' + bikeId).value, 10);
   const maxRaw = $('pmax-' + bikeId).value;
   const max = maxRaw ? parseInt(maxRaw, 10) : null;
   if (!min || !price) return alert('Min jours et prix sont obligatoires');
-  const { error } = await sb.from('prices').insert({
-    bike_id: bikeId, min_days: min, max_days: max, price_mad: price
-  });
+  const { error } = await sb.from('prices').insert({ bike_id: bikeId, min_days: min, max_days: max, price_mad: price });
   if (error) return alert(error.message);
-  loadBikes();
+  refreshAll();
 }
-
 async function deletePrice(id) {
   const { error } = await sb.from('prices').delete().eq('id', id);
   if (error) alert(error.message);
-  loadBikes();
+  refreshAll();
+}
+
+/* ---------- RÉSERVATIONS ---------- */
+async function loadBookings() {
+  const { data, error } = await sb.from('bookings')
+    .select('id, client_name, phone, bike_id, start_date, end_date, days, price_day, total_mad, paid_mad, bikes(name)')
+    .order('start_date', { ascending: false });
+  if (error) { $('bookingsList').textContent = error.message; return; }
+  state.bookings = data || [];
+
+  $('bookingsList').innerHTML = state.bookings.length ? `
+    <table>
+      <tr><th>Client</th><th>Moto</th><th>Dates</th><th>Jours</th><th>Total</th><th>Payé</th><th></th></tr>
+      ${state.bookings.map(r => `
+        <tr>
+          <td>${esc(r.client_name)}<br><small style="color:#667">${esc(r.phone)}</small></td>
+          <td>${esc(r.bikes?.name)}</td>
+          <td>${esc(r.start_date)}<br><small style="color:#667">→ ${esc(r.end_date)}</small></td>
+          <td>${r.days ?? ''}</td>
+          <td>${r.total_mad ?? ''}</td>
+          <td>${r.paid_mad ?? 0}</td>
+          <td><button class="btn-d" onclick="deleteBooking('${r.id}')">X</button></td>
+        </tr>`).join('')}
+    </table>` : '<p>Aucune réservation.</p>';
+}
+
+function updateTotal(overwritePrice) {
+  const bike = state.bikes.find(b => b.id === $('bBike').value);
+  const start = $('bStart').value, end = $('bEnd').value;
+  const days = start && end ? daysBetween(start, end) : 0;
+  if (overwritePrice) $('bPrix').value = days > 0 ? rateFor(bike, days) : '';
+  const price = parseInt($('bPrix').value, 10) || 0;
+  $('bTotal').textContent = days > 0
+    ? `${days} jour(s) × ${price} DH = ${days * price} DH`
+    : (days < 0 ? 'La date de retour doit être après le départ' : '');
+}
+
+function resetForm() {
+  ['bNom','bPrenom','bPhone','bPrix','bStart','bEnd','bPaid'].forEach(id => $(id).value = '');
+  $('bBike').value = '';
+  $('bTotal').textContent = '';
+  $('bMsg').textContent = '';
+}
+
+async function addBooking() {
+  const nom = $('bNom').value.trim(), prenom = $('bPrenom').value.trim();
+  const bike = state.bikes.find(b => b.id === $('bBike').value);
+  const start = $('bStart').value, end = $('bEnd').value;
+  const days = start && end ? daysBetween(start, end) : 0;
+  const price = parseInt($('bPrix').value, 10) || 0;
+  const paid = parseInt($('bPaid').value, 10) || 0;
+
+  if (!nom || !bike || !start || !end) return $('bMsg').textContent = 'Nom, moto et dates sont obligatoires';
+  if (days < 1) return $('bMsg').textContent = 'La date de retour doit être après le départ';
+
+  // anti-doublon : même moto, dates qui se chevauchent
+  const clash = state.bookings.some(b =>
+    b.bike_id === bike.id && b.start_date < end && start < b.end_date);
+  if (clash) return $('bMsg').textContent = 'Cette moto est déjà réservée sur ces dates';
+
+  const { error } = await sb.from('bookings').insert({
+    client_name: (nom + ' ' + prenom).trim(),
+    phone: $('bPhone').value.trim(),
+    bike_id: bike.id,
+    start_date: start,
+    end_date: end,
+    days,
+    price_day: price,
+    total_mad: price * days,
+    paid_mad: paid,
+    status: 'confirmed'
+  });
+  if (error) return $('bMsg').textContent = error.message;
+
+  $('bMsg').textContent = '';
+  resetForm();
+  refreshAll();
+}
+
+async function deleteBooking(id) {
+  if (!confirm('Supprimer cette réservation ?')) return;
+  const { error } = await sb.from('bookings').delete().eq('id', id);
+  if (error) alert(error.message);
+  refreshAll();
+}
+
+/* ---------- RÉSUMÉ ---------- */
+function renderStats() {
+  const today = todayISO();
+  const b = state.bookings;
+  const enCours = b.filter(r => r.start_date <= today && today < r.end_date).length;
+  const terminees = b.filter(r => r.end_date <= today).length;
+  const ca = b.reduce((t, r) => t + (r.total_mad || 0), 0);
+  const paid = b.reduce((t, r) => t + (r.paid_mad || 0), 0);
+  $('sTotal').textContent = b.length;
+  $('sEnCours').textContent = enCours;
+  $('sTerm').textContent = terminees;
+  $('sCA').textContent = ca + ' DH';
+  $('sPaid').textContent = `Encaissé : ${paid} DH · Reste à encaisser : ${ca - paid} DH`;
+}
+
+/* ---------- CALENDRIER ---------- */
+function changeMonth(delta) {
+  state.month = new Date(state.month.getFullYear(), state.month.getMonth() + delta, 1);
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const y = state.month.getFullYear(), m = state.month.getMonth();
+  const monthNames = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  $('calTitle').textContent = `${monthNames[m]} ${y}`;
+
+  const activeCount = Math.max(1, state.bikes.filter(b => b.active).length);
+  const firstDow = (new Date(y, m, 1).getDay() + 6) % 7; // lundi = 0
+  const daysInMonth = new Date(y, m + 1, 0).getDate();
+
+  let html = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map(d => `<div class="dh">${d}</div>`).join('');
+  for (let i = 0; i < firstDow; i++) html += '<div></div>';
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const booked = new Set(state.bookings
+      .filter(b => b.start_date <= iso && iso < b.end_date)
+      .map(b => b.bike_id)).size;
+    const cls = booked === 0 ? 'g' : booked >= activeCount ? 'r' : 'y';
+    html += `<div class="day ${cls}">${d}<small>${booked}/${activeCount}</small></div>`;
+  }
+  $('calGrid').innerHTML = html;
 }
 
 /* ---------- CLIENTS ---------- */
 async function loadClients() {
-  const { data, error } = await sb
-    .from('clients')
-    .select('*')
-    .order('created_at', { ascending: false });
+  const { data, error } = await sb.from('clients').select('*').order('created_at', { ascending: false });
   if (error) { $('clientsList').textContent = error.message; return; }
-
   $('clientsList').innerHTML = `
     <table style="margin-top:12px">
       <tr><th>Nom</th><th>Téléphone</th><th>Email</th><th></th></tr>
-      ${data.map(c => `
+      ${(data || []).map(c => `
         <tr>
-          <td>${esc(c.full_name)}</td>
-          <td>${esc(c.phone)}</td>
-          <td>${esc(c.email)}</td>
-          <td><button class="del" onclick="deleteClient('${c.id}')">X</button></td>
+          <td>${esc(c.full_name)}</td><td>${esc(c.phone)}</td><td>${esc(c.email)}</td>
+          <td><button class="btn-d" onclick="deleteClient('${c.id}')">X</button></td>
         </tr>`).join('')}
     </table>`;
 }
-
 async function addClient() {
   const full_name = $('cName').value.trim();
   if (!full_name) return;
   const { error } = await sb.from('clients').insert({
-    full_name,
-    phone: $('cPhone').value.trim(),
-    email: $('cEmail').value.trim()
+    full_name, phone: $('cPhone').value.trim(), email: $('cEmail').value.trim()
   });
   if (error) return alert(error.message);
-  $('cName').value = '';
-  $('cPhone').value = '';
-  $('cEmail').value = '';
+  $('cName').value = ''; $('cPhone').value = ''; $('cEmail').value = '';
   loadClients();
 }
-
 async function deleteClient(id) {
   if (!confirm('Supprimer ce client ?')) return;
   const { error } = await sb.from('clients').delete().eq('id', id);
@@ -242,81 +459,10 @@ async function deleteClient(id) {
   loadClients();
 }
 
-/* ---------- RÉSERVATIONS MANUELLES ---------- */
-async function loadBikeOptions() {
-  const { data } = await sb.from('bikes').select('id, name').order('sort_order');
-  $('bBike').innerHTML = '<option value="">— moto (optionnel) —</option>' +
-    (data || []).map(b => `<option value="${b.id}">${esc(b.name)}</option>`).join('');
-}
+// Mise à jour du calcul quand on tape les dates ou le prix
+['bStart','bEnd'].forEach(id => $(id).addEventListener('input', () => updateTotal(true)));
 
-async function loadBookings() {
-  const { data, error } = await sb
-    .from('bookings')
-    .select('id, client_name, start_date, days, paid_mad, bikes(name)')
-    .order('start_date', { ascending: false });
-  if (error) { $('bookingsList').textContent = error.message; return; }
-
-  const rows = data || [];
-  const ym = new Date().toISOString().slice(0, 7);
-  const monthRows = rows.filter(r => (r.start_date || '').slice(0, 7) === ym);
-  const sum = a => a.reduce((t, r) => t + (r.paid_mad || 0), 0);
-  const days = a => a.reduce((t, r) => t + (r.days || 0), 0);
-
-  $('bookingsSummary').textContent =
-    `Ce mois : ${monthRows.length} location(s), ${days(monthRows)} jour(s), encaissé ${sum(monthRows)} MAD. ` +
-    `Total général : ${rows.length} location(s), ${sum(rows)} MAD.`;
-
-  $('bookingsList').innerHTML = `
-    <table style="margin-top:12px">
-      <tr><th>Début</th><th>Client</th><th>Moto</th><th>Jours</th><th>Payé</th><th></th></tr>
-      ${rows.map(r => `
-        <tr>
-          <td>${esc(r.start_date)}</td>
-          <td>${esc(r.client_name)}</td>
-          <td>${esc(r.bikes?.name)}</td>
-          <td>${r.days ?? ''}</td>
-          <td>${r.paid_mad ?? ''}</td>
-          <td><button class="del" onclick="deleteBooking('${r.id}')">X</button></td>
-        </tr>`).join('')}
-    </table>`;
-}
-
-async function addBooking() {
-  const client_name = $('bName').value.trim();
-  const start = $('bStart').value;
-  const days = parseInt($('bDays').value, 10);
-  const paid = parseInt($('bPaid').value, 10);
-  if (!client_name || !start || !days) return alert('Nom, date de début et nombre de jours sont obligatoires');
-
-  const end = new Date(start + 'T12:00:00');
-  end.setDate(end.getDate() + days);
-  const end_date = end.toISOString().slice(0, 10);
-
-  const { error } = await sb.from('bookings').insert({
-    client_name,
-    bike_id: $('bBike').value || null,
-    start_date: start,
-    end_date,
-    days,
-    paid_mad: isNaN(paid) ? 0 : paid,
-    status: 'confirmed'
-  });
-  if (error) return alert(error.message);
-
-  $('bName').value = '';
-  $('bDays').value = '';
-  $('bPaid').value = '';
-  loadBookings();
-}
-
-async function deleteBooking(id) {
-  if (!confirm('Supprimer cette réservation ?')) return;
-  const { error } = await sb.from('bookings').delete().eq('id', id);
-  if (error) alert(error.message);
-  loadBookings();
-}
-
-showAdmin();
+showApp();
 </script>
 </body>
 </html>
