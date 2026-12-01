@@ -627,5 +627,47 @@ if(!RATE[sc0])sc0="MAD";
 CUR=sc0;$("#cc").textContent=sc0=="MAD"?"MAD":sc0=="EUR"?"€ EUR":"$ USD";
 applyCur();
 </script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(function () {
+  var sb = supabase.createClient('https://gotovcrdworudfktjyqw.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdvdG92Y3Jkd29ydWRma3RqeXF3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NzA3MzQsImV4cCI6MjExMTU0NjczNH0.Ws04VjEjeuNNumg1e8w5_P_2u9HkVpFp981jVW9_lqs');
+
+  // Fallback: prix statiques si la base ne répond pas
+  rate = function (n) {
+    var t = window.BK_TIERS;
+    if (!t || !t.length) return n >= 14 ? 150 : n >= 7 ? 160 : n >= 4 ? 180 : 200;
+    var found = t[0].price_mad;
+    t.forEach(function (x) {
+      if (n >= x.min_days && (x.max_days == null || n <= x.max_days)) found = x.price_mad;
+    });
+    return found;
+  };
+
+  sb.from('bikes')
+    .select('id, name, active, sort_order, prices(min_days, max_days, price_mad)')
+    .eq('active', true)
+    .order('sort_order')
+    .then(function (r) {
+      if (r.error || !r.data) return;
+      var bike = r.data.find(function (b) { return b.prices && b.prices.length; });
+      if (!bike) return;
+      var tiers = bike.prices.slice().sort(function (a, b) { return a.min_days - b.min_days; });
+      window.BK_TIERS = tiers;
+
+      // Cartes des tarifs dégressifs
+      var tp = document.querySelectorAll('.tp b');
+      tiers.forEach(function (t, i) { if (tp[i]) tp[i].textContent = t.price_mad; });
+
+      // Chip hero (1 à 3 jours)
+      var c1 = document.querySelector('.c1 b');
+      if (c1 && c1.firstChild && tiers[0]) c1.firstChild.nodeValue = tiers[0].price_mad + ' ';
+
+      // Offre semaine (tarif 7 jours)
+      var w = document.querySelector('.pnum b');
+      if (w) w.textContent = rate(7);
+    });
+})();
+</script>
 </body>
 </html>
