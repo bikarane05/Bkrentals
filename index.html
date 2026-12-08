@@ -607,7 +607,7 @@ html:not([lang="fr"]):not([lang="de"]):not([lang="es"]):not([lang="it"]) #faq .f
       <label for="zone" data-t="fz">Livraison</label>
       <select id="zone"><option value="tam" data-t="z1">Tamraght / Taghazout (gratuite)</option><option value="ag" data-t="z2">Agadir (+50 DH)</option><option value="ot" data-t="z3">Autre lieu (à confirmer)</option></select>
       <label for="ad" data-t="fa">Hôtel ou adresse</label><input id="ad">
-      <label for="ex" id="exl">Extras</label><select id="ex"><option value="">Aucun</option><option value="rack">Rack (+25 DH/jour)</option></select><p class="note" id="ltn"></p>
+      <label for="ex" id="exl">Extras</label><select id="ex"><option value="">Aucun</option><option value="rack">Rack (+25 DH/jour)</option><option value="casque1">Casque 1 (free)</option><option value="casque2">Casque 2 (free)</option></select><p class="note" id="ltn"></p>
       <div class="est"><div><small data-t="es">Estimation</small><br><small id="estd"></small></div><b id="est">—</b></div>
       <p class="er" id="er"></p>
       <button class="btn" type="button" style="width:100%" id="go" data-t="go">Envoyer sur WhatsApp</button>
@@ -646,18 +646,20 @@ function CU(){return L=="fr"?"DH":"MAD"}
 function rate(n){return n>=14?150:n>=7?160:n>=4?180:200}
 // Prix du rack par jour selon la durée (à ajuster ici)
 function RACKP(n){return 25}
-function RKX(){var v=$("#ex").value;if(v!=="rack")return "";return " | "+(L=="fr"?"Rack (+25 DH/jour)":L=="de"?"Gepäckträger (+25 MAD/Tag)":L=="es"?"Portaequipajes (+25 MAD/día)":L=="it"?"Portapacchi (+25 MAD/giorno)":"Rack (+25 MAD/day)")}
+function RKX(){var v=$("#ex").value;var M={rack:L=="fr"?"Rack (+25 DH/jour)":L=="de"?"Gepäckträger (+25 MAD/Tag)":L=="es"?"Portaequipajes (+25 MAD/día)":L=="it"?"Portapacchi (+25 MAD/giorno)":"Rack (+25 MAD/day)",casque1:L=="en"?"Helmet 1 (free)":L=="de"?"Helm 1 (kostenlos)":L=="fr"?"Casque 1 (gratuit)":"Casco 1 (gratis)",casque2:L=="en"?"Helmet 2 (free)":L=="de"?"Helm 2 (kostenlos)":L=="fr"?"Casque 2 (gratuit)":"Casco 2 (gratis)"};return M[v]?" | "+M[v]:""}
 function exL(){
   var X={
-    fr:{l:"Extras",n:"Aucun",r:"Rack (+25 DH/jour)",t:"Le prix du rack change en longue durée."},
-    en:{l:"Extras",n:"None",r:"Rack (+25 MAD/day)",t:"The rack price changes for long-term rentals."},
-    es:{l:"Extras",n:"Ninguno",r:"Portaequipajes (+25 MAD/día)",t:"El precio del portaequipajes cambia en alquiler largo."},
-    de:{l:"Extras",n:"Keiner",r:"Gepäckträger (+25 MAD/Tag)",t:"Der Gepäckträgerpreis ändert sich bei Langzeitmiete."},
-    it:{l:"Extra",n:"Nessuno",r:"Portapacchi (+25 MAD/giorno)",t:"Il prezzo del portapacchi cambia per noleggi lunghi."}
+    fr:{l:"Extras",n:"Aucun",r:"Rack (+25 DH/jour)",c1:"Casque 1 (gratuit)",c2:"Casque 2 (gratuit)",t:"Le prix du rack change en longue durée. Disponibilité du rack confirmée sur WhatsApp."},
+    en:{l:"Extras",n:"None",r:"Rack (+25 MAD/day)",c1:"Helmet 1 (free)",c2:"Helmet 2 (free)",t:"The rack price changes for long-term rentals. Rack availability confirmed on WhatsApp."},
+    es:{l:"Extras",n:"Ninguno",r:"Portaequipajes (+25 MAD/día)",c1:"Casco 1 (gratis)",c2:"Casco 2 (gratis)",t:"El precio del portaequipajes cambia en alquiler largo. Disponibilidad del portaequipajes confirmada por WhatsApp."},
+    de:{l:"Extras",n:"Keiner",r:"Gepäckträger (+25 MAD/Tag)",c1:"Helm 1 (kostenlos)",c2:"Helm 2 (kostenlos)",t:"Der Gepäckträgerpreis ändert sich bei Langzeitmiete. Verfügbarkeit des Gepäckträgers wird per WhatsApp bestätigt."},
+    it:{l:"Extra",n:"Nessuno",r:"Portapacchi (+25 MAD/giorno)",c1:"Casco 1 (gratis)",c2:"Casco 2 (gratis)",t:"Il prezzo del portapacchi cambia per noleggi lunghi. Disponibilità del portapacchi confermata su WhatsApp."}
   }[L]||{};
   var lb=$("#exl");if(lb&&X.l)lb.textContent=X.l;
-  var ex=$("#ex");if(ex&&X.n){ex.options[0].textContent=X.n;ex.options[1].textContent=X.r}
-  var ln=$("#ltn");if(ln&&X.t)ln.textContent=X.t;
+  var ex=$("#ex");
+  if(ex&&X.n){ex.options[0].textContent=X.n;ex.options[1].textContent=X.r;ex.options[2].textContent=X.c1;ex.options[3].textContent=X.c2}
+  var ln=$("#ltn");
+  if(ln){ln.textContent=X.t||"";ln.style.display=(ex&&ex.value==="rack")?"":"none"}
 }
 function calc(){
   exL();
