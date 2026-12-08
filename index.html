@@ -607,6 +607,7 @@ html:not([lang="fr"]):not([lang="de"]):not([lang="es"]):not([lang="it"]) #faq .f
       <label for="zone" data-t="fz">Livraison</label>
       <select id="zone"><option value="tam" data-t="z1">Tamraght / Taghazout (gratuite)</option><option value="ag" data-t="z2">Agadir (+50 DH)</option><option value="ot" data-t="z3">Autre lieu (à confirmer)</option></select>
       <label for="ad" data-t="fa">Hôtel ou adresse</label><input id="ad">
+      <label for="ex" id="exl">Extras</label><select id="ex"><option value="">Aucun</option><option value="rack">Rack (+25 DH/jour)</option></select><p class="note" id="ltn"></p>
       <div class="est"><div><small data-t="es">Estimation</small><br><small id="estd"></small></div><b id="est">—</b></div>
       <p class="er" id="er"></p>
       <button class="btn" type="button" style="width:100%" id="go" data-t="go">Envoyer sur WhatsApp</button>
@@ -643,11 +644,27 @@ function add(s,n){var d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return 
 function fmt(s){var p=s.split("-");return L=="de"?p[2]+"."+p[1]+"."+p[0]:p[2]+"/"+p[1]+"/"+p[0]}
 function CU(){return L=="fr"?"DH":"MAD"}
 function rate(n){return n>=14?150:n>=7?160:n>=4?180:200}
+// Prix du rack par jour selon la durée (à ajuster ici)
+function RACKP(n){return 25}
+function RKX(){var v=$("#ex").value;if(v!=="rack")return "";return " | "+(L=="fr"?"Rack (+25 DH/jour)":L=="de"?"Gepäckträger (+25 MAD/Tag)":L=="es"?"Portaequipajes (+25 MAD/día)":L=="it"?"Portapacchi (+25 MAD/giorno)":"Rack (+25 MAD/day)")}
+function exL(){
+  var X={
+    fr:{l:"Extras",n:"Aucun",r:"Rack (+25 DH/jour)",t:"Le prix du rack change en longue durée."},
+    en:{l:"Extras",n:"None",r:"Rack (+25 MAD/day)",t:"The rack price changes for long-term rentals."},
+    es:{l:"Extras",n:"Ninguno",r:"Portaequipajes (+25 MAD/día)",t:"El precio del portaequipajes cambia en alquiler largo."},
+    de:{l:"Extras",n:"Keiner",r:"Gepäckträger (+25 MAD/Tag)",t:"Der Gepäckträgerpreis ändert sich bei Langzeitmiete."},
+    it:{l:"Extra",n:"Nessuno",r:"Portapacchi (+25 MAD/giorno)",t:"Il prezzo del portapacchi cambia per noleggi lunghi."}
+  }[L]||{};
+  var lb=$("#exl");if(lb&&X.l)lb.textContent=X.l;
+  var ex=$("#ex");if(ex&&X.n){ex.options[0].textContent=X.n;ex.options[1].textContent=X.r}
+  var ln=$("#ltn");if(ln&&X.t)ln.textContent=X.t;
+}
 function calc(){
+  exL();
   var a=$("#d1").value,b=$("#d2").value;
   var n=a&&b?Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5):0;
   if(!(n>0))n=0;
-  var ag=$("#zone").value=="ag",r=rate(n),t=n*r+(ag&&n?DEL:0);
+  var ag=$("#zone").value=="ag",rk=$("#ex").value=="rack",r=rate(n)+(rk?RACKP(n):0),t=n*r+(ag&&n?DEL:0);
   $("#est").textContent=n?t+" "+CU():"—";
   $("#estd").textContent=n?n+" "+T[L].dy+" × "+r+" "+CU()+(ag?" + "+DEL+" "+CU():""):"";
   return {n:n,r:r,t:t};
@@ -685,7 +702,7 @@ function summary(){
   var box=$("#sum");box.textContent="";
   rows.forEach(function(r){var row=document.createElement("div");row.className="row";var a=document.createElement("span");a.textContent=T[L][r[0]];var b=document.createElement("span");b.textContent=r[1];row.append(a,b);box.append(row)});
   var zl=L=="es"?{tam:"Tamraght / Taghazout (gratis)",ag:"Agadir (+50 MAD)",ot:"Otro lugar (a confirmar)"}[z]:L=="it"?{tam:"Tamraght / Taghazout (gratis)",ag:"Agadir (+50 MAD)",ot:"Altro luogo (da confermare)"}[z]:L=="de"?{tam:"Tamraght / Taghazout",ag:"Agadir (+50 MAD)",ot:"Anderer Ort (auf Anfrage)"}[z]:L=="en"?{tam:"Tamraght / Taghazout",ag:"Agadir (+50 MAD)",ot:"Other place (to be confirmed)"}[z]:ZFR[z];
-  var m=L=="es"?"Hola BK MOTO,\nQuisiera reservar un scooter:\n• Referencia: #"+ref+"\n• Scooter: "+sc+"\n• Nombre: "+nm+"\n• Teléfono: "+ph+"\n• Periodo: del "+fmt(d1)+" al "+fmt(d2)+" ("+c.n+" día(s))\n• Entrega: "+zl+(ad?" – "+ad:"")+"\n• Precio estimado: "+c.t+" MAD\n\n¿Me confirmáis la disponibilidad?":L=="it"?"Ciao BK MOTO,\nVorrei prenotare uno scooter:\n• Riferimento: #"+ref+"\n• Scooter: "+sc+"\n• Nome: "+nm+"\n• Telefono: "+ph+"\n• Periodo: dal "+fmt(d1)+" al "+fmt(d2)+" ("+c.n+" giorno/i)\n• Consegna: "+zl+(ad?" – "+ad:"")+"\n• Prezzo stimato: "+c.t+" MAD\n\nPotete confermarmi la disponibilità?":L=="de"?"Hallo BK MOTO,\nich möchte einen Roller buchen:\n• Referenz: #"+ref+"\n• Roller: "+sc+"\n• Name: "+nm+"\n• Telefon: "+ph+"\n• Zeitraum: vom "+fmt(d1)+" bis "+fmt(d2)+" ("+c.n+" Tag(e))\n• Lieferung: "+zl+(ad?" – "+ad:"")+"\n• Geschätzter Preis: "+c.t+" MAD\n\nBitte bestätigt mir die Verfügbarkeit.":L=="en"?"Hello BK MOTO,\nI would like to book a scooter:\n• Reference: #"+ref+"\n• Scooter: "+sc+"\n• Name: "+nm+"\n• Phone: "+ph+"\n• Period: from "+fmt(d1)+" to "+fmt(d2)+" ("+c.n+" day(s))\n• Delivery: "+zl+(ad?" – "+ad:"")+"\n• Estimated price: "+c.t+" MAD\n\nPlease confirm availability.":"Bonjour BK MOTO,\nJe souhaite réserver un scooter :\n• Référence : #"+ref+"\n• Scooter : "+sc+"\n• Nom : "+nm+"\n• Téléphone : "+ph+"\n• Période : du "+fmt(d1)+" au "+fmt(d2)+" ("+c.n+" jour(s))\n• Livraison : "+zl+(ad?" – "+ad:"")+"\n• Prix estimé : "+c.t+" DH\n\nMerci de me confirmer la disponibilité.";
+  var m=L=="es"?"Hola BK MOTO,\nQuisiera reservar un scooter:\n• Referencia: #"+ref+"\n• Scooter: "+sc+"\n• Nombre: "+nm+"\n• Teléfono: "+ph+"\n• Periodo: del "+fmt(d1)+" al "+fmt(d2)+" ("+c.n+" día(s))\n• Entrega: "+zl+RKX()+(ad?" – "+ad:"")+"\n• Precio estimado: "+c.t+" MAD\n\n¿Me confirmáis la disponibilidad?":L=="it"?"Ciao BK MOTO,\nVorrei prenotare uno scooter:\n• Riferimento: #"+ref+"\n• Scooter: "+sc+"\n• Nome: "+nm+"\n• Telefono: "+ph+"\n• Periodo: dal "+fmt(d1)+" al "+fmt(d2)+" ("+c.n+" giorno/i)\n• Consegna: "+zl+RKX()+(ad?" – "+ad:"")+"\n• Prezzo stimato: "+c.t+" MAD\n\nPotete confermarmi la disponibilità?":L=="de"?"Hallo BK MOTO,\nich möchte einen Roller buchen:\n• Referenz: #"+ref+"\n• Roller: "+sc+"\n• Name: "+nm+"\n• Telefon: "+ph+"\n• Zeitraum: vom "+fmt(d1)+" bis "+fmt(d2)+" ("+c.n+" Tag(e))\n• Lieferung: "+zl+RKX()+(ad?" – "+ad:"")+"\n• Geschätzter Preis: "+c.t+" MAD\n\nBitte bestätigt mir die Verfügbarkeit.":L=="en"?"Hello BK MOTO,\nI would like to book a scooter:\n• Reference: #"+ref+"\n• Scooter: "+sc+"\n• Name: "+nm+"\n• Phone: "+ph+"\n• Period: from "+fmt(d1)+" to "+fmt(d2)+" ("+c.n+" day(s))\n• Delivery: "+zl+RKX()+(ad?" – "+ad:"")+"\n• Estimated price: "+c.t+" MAD\n\nPlease confirm availability.":"Bonjour BK MOTO,\nJe souhaite réserver un scooter :\n• Référence : #"+ref+"\n• Scooter : "+sc+"\n• Nom : "+nm+"\n• Téléphone : "+ph+"\n• Période : du "+fmt(d1)+" au "+fmt(d2)+" ("+c.n+" jour(s))\n• Livraison : "+zl+RKX()+(ad?" – "+ad:"")+"\n• Prix estimé : "+c.t+" DH\n\nMerci de me confirmer la disponibilité.";
   var u="https://wa.me/"+PH+"?text="+encodeURIComponent(m);
   $("#wa").href=u;
   $("#s1").hidden=true;
@@ -848,5 +865,8 @@ section{padding:50px 0!important}
   #flotte{padding-top:12px!important}
 }
 </style>
+<script>
+document.getElementById("ex").addEventListener("change", function(){ calc(); });
+</script>
 </body>
 </html>
