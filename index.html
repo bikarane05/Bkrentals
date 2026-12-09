@@ -126,19 +126,6 @@ h2{font-size:clamp(36px,5.5vw,64px);margin-bottom:14px}
 .bkw .er{margin:10px 0 0;min-height:0}
 .bkw .er:empty{display:none}
 
-/* Video Showcase */
-.show{display:grid;gap:44px;align-items:center}
-.show>*{min-width:0}
-@media(min-width:900px){.show{grid-template-columns:1fr 360px;gap:80px}}
-.vwrap{position:relative;justify-self:center;width:min(100%,340px)}
-.sun2{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffb347,var(--or));top:-5%;left:-18%}
-.vid{position:relative;aspect-ratio:9/16;border-radius:40px;overflow:hidden;border:6px solid var(--nv);background:var(--nv);box-shadow:0 24px 60px rgba(0,0,0,.28)}
-.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.vp{position:absolute;inset:0;width:100%;background:none;border:0;cursor:pointer;display:grid;place-items:center;padding:0}
-.vid.paused .vp::before{content:"";width:70px;height:70px;border-radius:50%;background:rgba(15,36,56,.72);box-shadow:0 0 0 2px rgba(255,255,255,.5) inset;grid-area:1/1}
-.vid.paused .vp::after{content:"";grid-area:1/1;margin-left:6px;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #fff}
-.vt .acts{margin-top:6px}
-
 /* Fleet */
 .fleet{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .fc{position:relative;border-radius:30px;overflow:hidden;background:var(--nv);color:#fff;display:flex;flex-direction:column}
@@ -768,29 +755,6 @@ var sl="";try{sl=localStorage.getItem("l")||""}catch(e){}
 if(!T[sl])sl=/^en/i.test(navigator.language)?"en":/^de/i.test(navigator.language)?"de":/^es/i.test(navigator.language)?"es":/^it/i.test(navigator.language)?"it":"fr";
 setLang(sl);
 
-(function(){
-  var v=$("#adv"),box=$("#vbox"),btn=$("#vbtn"),loaded=false,manual=false;
-  var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
-  v.muted=true;
-  function load(){if(loaded)return;loaded=true;v.preload="auto";v.load()}
-  function sync(){box.classList.toggle("paused",v.paused)}
-  v.onplay=v.onpause=sync;sync();
-  btn.onclick=function(){
-    load();
-    if(v.paused){manual=false;var p=v.play();if(p&&p.catch)p.catch(function(){})}
-    else{manual=true;v.pause()}
-  };
-  if("IntersectionObserver" in window){
-    new IntersectionObserver(function(en){
-      en.forEach(function(e){
-        if(e.isIntersecting)load();
-        if(rm||manual)return;
-        if(e.isIntersecting&&e.intersectionRatio>=.4){var p=v.play();if(p&&p.catch)p.catch(function(){})}
-        else if(!e.isIntersecting||e.intersectionRatio<.2){v.pause()}
-      });
-    },{threshold:[0,.2,.4,.6],rootMargin:"200px 0px"}).observe(box);
-  }else if(!rm){load();var p=v.play();if(p&&p.catch)p.catch(function(){})}
-})();
 </script>
 <script>
 var RV={fr:["Ce que disent nos clients","⭐ 5,0 sur Google · 23 avis.","Laisser un avis"],en:["What our customers say","⭐ 5.0 on Google · 23 reviews.","Leave a review"],de:["Das sagen unsere Kunden","⭐ 5,0 auf Google · 23 Bewertungen.","Bewertung schreiben"],es:["Lo que dicen nuestros clientes","⭐ 5,0 en Google · 23 opiniones.","Dejar una opinión"],it:["Cosa dicono i nostri clienti","⭐ 5,0 su Google · 23 recensioni.","Lascia una recensione"]};
