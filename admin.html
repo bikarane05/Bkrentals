@@ -2,295 +2,147 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BK MOTO Rentals</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>BK MOTO Admin</title>
 <style>
-:root{--ink:#2b2b2b;--mut:#8a8a92;--brand:#6b2a14;--card:#ffffff;--ok:#2e9e6a;--sun:#e0793a;
---bg1:#c9c8ee;--bg2:#eec9dc;}
+:root{--brand:#6b2a14;--sun:#e0793a;--ok:#2e9e6a;--bad:#c9473f;--mut:#8a8a92;--ink:#2b2b2b}
 *{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);min-height:100%;
-background:linear-gradient(160deg,var(--bg1) 0%,#dcd0ea 50%,var(--bg2) 100%);
-padding-top:env(safe-area-inset-top,0px)}
-header{padding:18px 20px 8px;color:#fff}
-header h1{margin:0;font-size:20px;letter-spacing:.5px}
-header small{opacity:.85;font-size:12px}
-main{padding:10px 14px 120px;max-width:560px;margin:auto}
-section{display:none;animation:fade .35s ease}
-section.on{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.card{background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(40,30,80,.08)}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);min-height:100vh;
+background:linear-gradient(160deg,#c9c8ee 0%,#dcd0ea 50%,#eec9dc 100%)}
+.hide{display:none!important}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;color:#fff}
+header h1{margin:0;font-size:18px}
+main{padding:8px 14px 120px;max-width:560px;margin:auto}
+section{display:none}section.on{display:block}
+.card{background:#fff;border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(40,30,80,.08)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 2px 10px rgba(40,30,80,.08)}
-.stat b{display:block;font-size:24px;color:var(--brand)}
-.stat span{font-size:12px;color:var(--mut)}
-h2{font-size:15px;margin:18px 4px 8px;color:var(--brand)}
+.stat{background:#fff;border-radius:18px;padding:14px;box-shadow:0 2px 10px rgba(40,30,80,.08)}
+.stat b{display:block;font-size:22px;color:var(--brand)}.stat span{font-size:12px;color:var(--mut)}
+h2{font-size:15px;margin:16px 4px 8px;color:var(--brand)}
 label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
-input,select{width:100%;padding:11px 12px;border:1px solid #e0dce8;border-radius:12px;font-size:15px;background:#fff;font-family:inherit}
-.chk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--ink)}
-.chk input{width:auto}
-button.btn{width:100%;padding:13px;border:0;border-radius:14px;background:var(--brand);color:#fff;font-size:15px;font-weight:700;margin-top:14px;cursor:pointer}
-button.sm{padding:7px 12px;font-size:12px;margin:6px 4px 0 0;border:0;border-radius:10px;background:var(--brand);color:#fff;cursor:pointer}
-button.sm.alt{background:var(--sun)}
-button.sm.gray{background:#9a9aa6}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid #f0edf5}
-.row:last-child{border:0}
-.muted{color:var(--mut);font-size:12px}
-.tag{font-size:11px;padding:3px 9px;border-radius:20px;color:#fff;white-space:nowrap}
+input,select{width:100%;padding:11px;border:1px solid #e0dce8;border-radius:12px;font-size:15px;font-family:inherit}
+.chk{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--ink)}.chk input{width:auto}
+.btn{width:100%;padding:13px;border:0;border-radius:14px;background:var(--brand);color:#fff;font-size:15px;font-weight:700;margin-top:12px;cursor:pointer}
+.sm{padding:7px 12px;font-size:12px;margin:6px 4px 0 0;border:0;border-radius:10px;background:var(--brand);color:#fff;cursor:pointer}
+.sm.alt{background:var(--sun)}.sm.gray{background:#9a9aa6}.sm.bad{background:var(--bad)}
+.row{display:flex;justify-content:space-between;gap:8px;padding:11px 0;border-bottom:1px solid #f0edf5}
+.row:last-child{border:0}.muted{color:var(--mut);font-size:12px}
+.tag{font-size:11px;padding:3px 9px;border-radius:20px;color:#fff;white-space:nowrap;height:fit-content}
 .free{background:var(--ok)}.out{background:var(--sun)}.done{background:#9a9aa6}
 .total{background:#fbf5ef;border:1px dashed var(--sun);border-radius:12px;padding:10px;margin-top:12px;font-size:14px}
 .empty{color:var(--mut);font-size:13px;text-align:center;padding:12px}
-
-/* Bottom nav, styled after the reference screenshot */
-nav{position:fixed;bottom:12px;left:12px;right:12px;max-width:536px;margin:auto;background:#fff;border-radius:26px;
-display:flex;justify-content:space-around;padding:10px 6px calc(8px + env(safe-area-inset-bottom,0px));
-box-shadow:0 8px 24px rgba(40,30,80,.18);z-index:10}
-nav button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;
-font-family:inherit;font-size:12px;color:#555;padding:4px 0;cursor:pointer;transition:color .2s}
-nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.err{color:var(--bad);font-size:13px;margin-top:8px}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+#login .card{width:100%;max-width:360px}
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#2b2b2b;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;display:none}
+nav{position:fixed;bottom:12px;left:12px;right:12px;max-width:536px;margin:auto;background:#fff;border-radius:26px;display:flex;justify-content:space-around;padding:10px 6px;box-shadow:0 8px 24px rgba(40,30,80,.18)}
+nav button{flex:1;background:none;border:0;font-size:13px;color:#555;padding:4px;cursor:pointer}
 nav button.on{color:var(--brand);font-weight:700}
-nav button.on svg{stroke-width:1.9}
 </style>
 </head>
 <body>
-<header>
-  <h1>BK MOTO Rentals</h1>
-  <small>Ride. Surf. Live. · Tamraght, Agadir</small>
-</header>
 
-<main>
-  <!-- Home -->
-  <section id="s-home" class="on">
-    <div class="grid">
-      <div class="stat"><b id="h-free">0</b><span>Scooters available</span></div>
-      <div class="stat"><b id="h-out">0</b><span>Currently rented</span></div>
-      <div class="stat"><b id="h-ret">0</b><span>Returns today</span></div>
-      <div class="stat"><b id="h-cash">0</b><span>Collected (DH)</span></div>
-    </div>
-    <h2>Active rentals</h2>
-    <div class="card" id="h-active"></div>
-  </section>
+<div id="login">
+  <div class="card">
+    <h2 style="margin-top:0">BK MOTO Admin</h2>
+    <label>Email</label><input id="l-email" type="email" autocomplete="username">
+    <label>Password</label><input id="l-pass" type="password" autocomplete="current-password">
+    <button class="btn" id="l-btn">Login</button>
+    <div class="err" id="l-err"></div>
+  </div>
+</div>
 
-  <!-- Scooters -->
-  <section id="s-bikes">
-    <h2>Fleet</h2>
-    <div class="card" id="bike-list"></div>
-    <div class="card">
-      <b>Add a scooter</b>
-      <label>Model (any brand)</label>
-      <input id="nb-model" list="model-list" placeholder="e.g. Yamaha Aerox">
-      <datalist id="model-list"></datalist>
-      <label>Color</label><input id="nb-color" placeholder="e.g. Black">
-      <label>Plate number</label><input id="nb-plate" placeholder="Optional">
-      <button class="btn" onclick="addBike()">Add scooter</button>
-    </div>
-  </section>
-
-  <!-- Contracts -->
-  <section id="s-contracts">
-    <div class="card">
-      <b>New rental contract</b>
-      <label>Scooter</label><select id="c-bike" onchange="updTotal()"></select>
-      <label>Customer name</label><input id="c-name" placeholder="Full name">
-      <label>Phone</label><input id="c-phone" type="tel" placeholder="06...">
-      <label>ID card / passport no.</label><input id="c-id" placeholder="CIN">
-      <label>Departure (date &amp; time)</label><input id="c-start" type="datetime-local" onchange="updTotal()">
-      <label>Return (date &amp; time)</label><input id="c-end" type="datetime-local" onchange="updTotal()">
-      <div class="muted" id="c-dur" style="margin-top:6px"></div>
-      <label class="chk"><input type="checkbox" id="c-deliv" onchange="updTotal()"> Delivery to Agadir (+50 DH)</label>
-      <label>Amount paid (DH)</label><input id="c-paid" type="number" min="0" value="0" oninput="updTotal()">
-      <div class="total" id="c-total"></div>
-      <button class="btn" onclick="createContract()">Save contract</button>
-    </div>
-    <h2>All contracts</h2>
-    <div class="card" id="contract-list"></div>
-  </section>
-
-  <!-- Clients -->
-  <section id="s-clients">
-    <h2>Customers</h2>
-    <div class="card" id="client-list"></div>
-  </section>
-
-  <!-- Agency -->
-  <section id="s-agency">
-    <div class="card">
-      <b>Agency info</b>
-      <div class="muted" style="margin-top:8px;line-height:1.9">
-        STE BK MOTO SARL · BK MOTO Rentals<br>
-        Phone: +212 671-688844<br>
-        Location: Tamraght Ouzdar, Aourir, Agadir<br>
-        Instagram: location_moto_bk
+<div id="app" class="hide">
+  <header>
+    <h1>BK MOTO Rentals</h1>
+    <button class="sm gray" id="logout">Logout</button>
+  </header>
+  <main>
+    <section id="s-home" class="on">
+      <div class="grid">
+        <div class="stat"><b id="h-free">0</b><span>Scooters available</span></div>
+        <div class="stat"><b id="h-out">0</b><span>Currently rented</span></div>
+        <div class="stat"><b id="h-ret">0</b><span>Returns today</span></div>
+        <div class="stat"><b id="h-cash">0</b><span>Collected (DH)</span></div>
       </div>
-    </div>
-    <div class="card">
-      <b>Rental prices (DH per day)</b>
-      <label>1 day (flat price)</label><input id="p-d1" type="number" onchange="savePrices()">
-      <label>2 to 3 days</label><input id="p-t2" type="number" onchange="savePrices()">
-      <label>4 to 6 days</label><input id="p-t4" type="number" onchange="savePrices()">
-      <label>7 days and more</label><input id="p-t7" type="number" onchange="savePrices()">
-      <label>Deposit (DH)</label><input id="p-dep" type="number" onchange="savePrices()">
-    </div>
-    <div class="card">
-      <b>Reset data</b>
-      <div class="muted" style="margin-top:4px">Deletes all scooters, contracts and payments so you can start fresh. Cannot be undone.</div>
-      <button class="btn" style="background:#c9473f" onclick="resetAll()">Reset all data</button>
-    </div>
-    <div class="card">
-      <b>Monthly income (DH)</b>
-      <div class="muted" style="margin-top:4px">Earned = contracts that started that month · Collected = payments received that month</div>
-      <div id="month-list" style="margin-top:8px"></div>
-    </div>
-    <div class="card">
-      <b>Cash box</b>
-      <div class="row"><span>Total collected</span><b id="a-cash">0</b></div>
-      <div class="row"><span>Still owed by customers</span><b id="a-due">0</b></div>
-    </div>
-  </section>
-</main>
+      <h2>Active rentals</h2>
+      <div class="card" id="h-active"></div>
+    </section>
 
-<nav>
-  <button data-t="s-agency">
-    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    Agency
-  </button>
-  <button data-t="s-clients">
-    <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-2.6-1.6-4.5-4-5.2"/></svg>
-    Clients
-  </button>
-  <button data-t="s-contracts">
-    <svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/></svg>
-    Contracts
-  </button>
-  <button data-t="s-bikes">
-    <svg viewBox="0 0 24 24"><path d="M3 15c0-2 1.5-3 3.5-3H9l2-3.5h3.5L16 12h2.5c1.5 0 2.5 1 2.5 2.5"/><circle cx="6" cy="16.5" r="2.5"/><circle cx="18" cy="16.5" r="2.5"/></svg>
-    Scooters
-  </button>
-  <button class="on" data-t="s-home">
-    <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>
-    Home
-  </button>
-</nav>
+    <section id="s-bikes">
+      <h2>Scooters</h2>
+      <div class="card" id="bike-list"></div>
+      <div class="card">
+        <b>Add a scooter</b>
+        <label>Model</label>
+        <input id="nb-model" list="model-list" placeholder="e.g. Cappuccino Tiamo">
+        <datalist id="model-list"><option value="Cappuccino Tiamo"></option><option value="Austin Rebecca S"></option></datalist>
+        <label>Color</label><input id="nb-color" placeholder="e.g. Black">
+        <label>Plate (optional)</label><input id="nb-plate">
+        <button class="btn" id="nb-add">Add scooter</button>
+      </div>
+    </section>
 
+    <section id="s-contracts">
+      <div class="card">
+        <b>New rental contract</b>
+        <label>Scooter</label><select id="c-bike"></select>
+        <label>Customer name</label><input id="c-name">
+        <label>Phone</label><input id="c-phone" type="tel">
+        <label>ID card / passport</label><input id="c-id">
+        <label>Departure (date &amp; time)</label><input id="c-start" type="datetime-local">
+        <label>Return (date &amp; time)</label><input id="c-end" type="datetime-local">
+        <label class="chk"><input type="checkbox" id="c-deliv"> Delivery to Agadir (+50 DH)</label>
+        <label>Amount paid now (DH)</label><input id="c-paid" type="number" min="0" value="0">
+        <div class="total" id="c-total"></div>
+        <button class="btn" id="c-save">Save contract</button>
+      </div>
+      <h2>All contracts</h2>
+      <div class="card" id="contract-list"></div>
+    </section>
+  </main>
+  <nav>
+    <button class="on" data-t="s-home">Home</button>
+    <button data-t="s-bikes">Scooters</button>
+    <button data-t="s-contracts">Contracts</button>
+  </nav>
+</div>
+
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// ---------- Data (kept in this session) ----------
-const MODELS = ["Cappuccino Tiamo", "Austin Rebecca S"];
-let S = { p:{d1:200,t2:200,t4:180,t7:160,dep:500}, delivFee:50 };
-let uid = 1000;
-let bikes = [
-  {id:1, model:"Cappuccino Tiamo", color:"Black", plate:"", status:"free"},
-  {id:2, model:"Cappuccino Tiamo", color:"Grey", plate:"", status:"free"},
-  {id:3, model:"Austin Rebecca S", color:"Grey", plate:"", status:"free"},
-  {id:4, model:"Austin Rebecca S", color:"Blue", plate:"", status:"free"}
-];
+const SB_URL = "https://ieokvrpcxdikdzcsykpg.supabase.co";
+const SB_KEY = "sb_publishable_JPO4NPLxuB2Lt052SJOg2w_U0cGYm4K";
+const sb = supabase.createClient(SB_URL, SB_KEY);
 
-const MODEL_OF={C:"Cappuccino Tiamo",A:"Austin Rebecca S"};
-// [name, model(C/A), color, phone, departure, return, days, total DH, active?]
-const SEED=[
-["Boutidda Hassan","C","Black","0682078021","2026-09-28T13:00","2026-09-29T13:00",1,200],
-["Pelegrini Pelegrini","A","Grey","0600000","2026-09-27T13:00","2026-09-28T13:00",1,200],
-["Manouse Nourdine","A","Blue","0600000","2026-09-27T14:00","2026-09-29T14:00",2,300],
-["Riala Mohamed","A","Grey","0713051777","2026-09-28T15:40","2026-09-30T15:40",2,300],
-["Jabrane Reda","C","Grey","0644800507","2026-09-28T15:42","2026-09-30T15:40",2,300],
-["Billy Joseph","A","Blue","+610449995543","2026-09-30T11:08","2026-10-02T11:00",2,400],
-["Linner Leorie","C","Black","+4915172649082","2026-09-30T10:30","2026-10-01T10:00",1,250],
-["Daoudi Ayoub","A","Grey","0621876164","2026-09-30T16:31","2026-10-02T17:00",2,450],
-["Riala Mohamed","C","Grey","0713051777","2026-09-30T16:00","2026-10-01T10:30",1,150],
-["Joseph Billy","A","Blue","06000000","2026-10-02T11:54","2026-10-03T10:50",1,200],
-["Elfahli Mouhsine","A","Grey","0624501921","2026-10-02T21:26","2026-10-03T21:00",1,200],
-["Moranville Therry","C","Black","0609882779","2026-10-03T09:23","2026-10-05T10:00",2,300],
-["D'hooge Victor","A","Grey","+32468118339","2026-10-05T11:16","2026-10-05T22:58",1,150],
-["Deberdt Charles roger","A","Blue","+32496380376","2026-10-05T11:58","2026-10-05T22:59",1,150],
-["Jeremy Manceau","C","Black","0608953180","2026-10-05T14:26","2026-10-07T12:23",2,300],
-["Elfahli Mohsine","A","Grey","0624501921","2026-10-06T18:39","2026-10-07T01:00",1,220],
-["Poulet Thomas","C","Black","+33688931690","2026-10-10T12:10","2026-10-22T10:11",12,1920],
-["Arikan Muhammed yasin","A","Grey","+355830874352","2026-10-13T15:48","2026-10-14T15:00",1,150],
-["Louis Koslowski","A","Grey","+39470664879","2026-10-16T09:08","2026-10-16T23:41",1,200],
-["Sandra Christensen","C","Grey","+4527635609","2026-10-16T14:00","2026-10-16T16:15",1,60],
-["Virther Christensen","A","Blue","+4522313330","2026-10-16T14:06","2026-10-16T16:15",1,60],
-["Ilia Shalashov","A","Blue","+79266974660","2026-10-16T17:37","2026-10-18T17:00",2,300],
-["Bogdan Radičević","C","Grey","+381643868670","2026-10-18T11:47","2026-10-21T10:17",3,450],
-["Hassan Boutidda","A","Grey","0682078021","2026-10-18T12:18","2026-10-19T12:00",1,200],
-["Ilia Shalashov","A","Blue","+79266974660","2026-10-18T20:01","2026-10-19T18:00",1,150],
-["Anis Rezouki","C","Grey","+212661443378","2026-10-22T20:36","2026-10-23T18:38",1,300],
-["Cote Thomas","A","Grey","+15146929812","2026-10-22T15:38","2026-10-27T13:38",5,850],
-["Imad Sali","A","Blue","0621469657","2026-10-22T21:30","2026-10-23T15:31",1,150],
-["Ikni Lahoucine","C","Black","0602784038","2026-10-24T13:01","2026-10-25T12:02",1,200],
-["Imad Sali","A","Blue","060000","2026-10-23T21:57","2026-10-24T17:59",1,150],
-["Pablo Recasens","C","Black","+34637029608","2026-10-25T12:21","2026-10-25T18:23",1,100],
-["Hamza Nourddine","C","Black","0703228924","2026-10-25T19:45","2026-10-27T10:35",2,400],
-["Mohamed Zoubair","C","Black","0725476807","2026-10-27T14:40","2026-10-31T14:10",4,680],
-["Cote Thomas","A","Grey","+15146929812","2026-10-27T15:38","2026-10-29T14:39",2,340],
-["Abdessamad Abouzahir","A","Grey","0684634304","2026-10-31T16:30","2026-11-01T16:29",1,200],
-["Zoubair Mohamed","C","Black","0725476807","2026-10-31T15:01","2026-11-01T15:00",1,170],
-["+++ +++","A","Blue","++++","2026-10-30T22:57","2026-10-30T23:08",1,400],
-["MOHAMMAD REZA KAVEHMARYAN","A","Grey","+4917685919219","2026-11-03T19:30","2026-11-08T18:51",5,900],
-["Omar Barkaoui","C","Black","06600","2026-11-05T14:58","2026-11-06T13:59",1,150],
-["Trey Ali","C","Grey","+447970297085","2026-11-05T20:51","2026-11-08T19:00",3,651],
-["Rebecca .","A","Blue","06666","2026-11-07T19:26","2026-11-09T18:27",2,300],
-["Mohammed Reza","A","Grey","06666","2026-11-08T19:44","2026-11-09T14:44",1,170],
-["Sami Elouafy","C","Black","0721532703","2026-11-09T10:12","2026-11-14T08:13",5,900],
-["Abdeltif Ayadi","A","Grey","0774499165","2026-11-12T11:19","2026-11-13T10:20",1,150],
-["Sami Elouafy","C","Black","0666","2026-11-14T19:40","2026-11-15T18:41",1,150],
-["Chi Wahed","A","Blue","0666","2026-11-12T19:41","2026-11-12T20:42",1,60],
-["Flores Martinez","A","Grey","+34661523360","2026-11-13T10:40","2026-11-15T10:43",2,400],
-["Flores Emanuel","A","Grey","06666","2026-11-15T14:18","2026-11-15T21:19",1,200],
-["Sami Elouafy","C","Black","06666","2026-11-15T19:19","2026-11-16T15:20",1,150],
-["Zampieri Giancarlo","A","Blue","+5512997397570","2026-11-16T16:06","2026-11-18T15:07",2,400],
-["Chohan .","C","Black","+447878141591","2026-11-19T16:43","2026-11-20T12:43",1,250],
-["Mohamed taha Khoudrani","C","Black","0643886607","2026-11-21T16:54","2026-11-23T13:54",2,400],
-["Beatrice Barisone","A","Grey","+24603952841","2026-11-21T16:55","2026-11-28T14:56",7,1190],
-["Bindics Botond","A","Blue","066666","2026-11-22T09:56","2026-11-22T19:56",1,200],
-["Bindics Boldizsar","C","Grey","06666","2026-11-22T09:57","2026-11-22T19:58",1,200],
-["Gal Zoltan","A","Blue","+36705222210","2026-11-23T11:22","2026-11-24T11:22",1,200],
-["Kowalczyk Alexa","A","Blue","0666","2026-11-26T13:07","2026-11-27T12:50",1,150],
-["Bent Bent","C","Black","06666","2026-11-26T13:43","2026-11-26T21:43",1,100],
-["Atif Meriem","C","Grey","06666","2026-11-28T11:30","2026-11-28T20:30",1,150],
-["Van hoof Maxime","C","Black","+32483587117","2026-11-30T12:56","2026-11-30T22:08",1,200],
-["De bryn Bram","C","Grey","+32498712083","2026-11-30T12:57","2026-11-30T22:00",1,200],
-["Hanon Benjamin","C","Grey","+330651502064","2026-12-02T11:34","2026-12-04T10:36",2,400],
-["Robert Korycki","C","Black","+4866063576","2026-12-02T11:36","2026-12-03T10:37",1,200],
-["De beuckeleer Marcel","A","Grey","0032484513784","2026-12-03T10:44","2026-12-05T10:30",2,400],
-["Islam Tahri","C","Black","0719578239","2026-12-03T15:23","2026-12-06T14:23",3,600],
-["Thompson Joseph","C","Grey","06666","2026-12-04T13:34","2026-12-05T13:00",1,200],
-["Lena Horlezeder","A","Blue","+436605142310","2026-12-05T10:39","2026-12-06T10:30",1,200],
-["Thompson Joseph","C","Grey","+447539689274","2026-12-05T13:58","2026-12-06T13:32",1,200],
-["Caccherano Emanuele","A","Grey","+3934954551804","2026-12-06T14:30","2026-12-08T14:00",2,400],
-["Thompson Joseph","C","Grey","06666","2026-12-06T16:24","2026-12-07T16:25",1,200],
-["Weld Weld","A","Blue","06666","2026-12-06T17:28","2026-12-07T16:28",1,200],
-["Caccherano Emanuele","A","Grey","+3934954551804","2026-12-08T14:05","2026-12-08T23:50",1,150],
-["Sergei Cepren","C","Black","+79500409860","2026-12-09T09:29","2026-12-10T09:15",1,200],
-["Abdellah Mafrax","A","Grey","+212635858947","2026-12-09T12:30","2026-12-11T11:34",2,400,1],
-["Riffel Valentin","C","Grey","+4917622154406","2026-12-09T11:34","2026-12-10T10:00",1,200],
-["Islam Tahri","A","Blue","06666","2026-12-09T17:29","2026-12-11T15:29",2,400,1],
-["Ali Agnani","C","Grey","+48510364302","2026-12-10T12:12","2026-12-16T12:00",6,1080,1],
-["Alfie Darlington","C","Black","+447446950120","2026-12-10T16:07","2026-12-13T15:00",3,600,1]
-];
-let contracts = []; // {id,bikeId,name,phone,cid,start,days,total,paid,deliv,dep,returned}
-let pays = [];      // {date,name,amt}
+const PRICE = {d1:200, t2:200, t4:180, t7:160, deliv:50};
+let bikes = [], contracts = [], payments = [];
 
-// ---------- Helpers ----------
 const $ = id => document.getElementById(id);
 const fmt = n => Number(n||0).toLocaleString('en-US');
-const todayStr = () => new Date().toISOString().slice(0,10);
-const localISO = d => { const z=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`; };
-const fmtDT = s => String(s||'').replace('T',' at ');
-function daysBetween(){
-  const s=new Date($('c-start').value), e=new Date($('c-end').value);
-  if(isNaN(s)||isNaN(e)||e<=s) return 1;
-  return Math.max(1, Math.ceil((e-s)/86400000));
-}
-const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const esc = s => String(s??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtDT = s => new Date(s).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+const localISO = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const toast = t => { const el=$('toast'); el.textContent=t; el.style.display='block'; clearTimeout(toast._t); toast._t=setTimeout(()=>el.style.display='none',2200); };
+
+function priceFor(d){ d=Math.max(1,d); return d===1?PRICE.d1 : d<=3? d*PRICE.t2 : d<=6? d*PRICE.t4 : d*PRICE.t7; }
+function daysBetween(s,e){ const ms=new Date(e)-new Date(s); return ms<=0?1:Math.max(1,Math.ceil(ms/86400000)); }
+const paidOf = id => payments.filter(p=>p.contract_id===id).reduce((a,p)=>a+Number(p.amount),0);
 const bikeOf = id => bikes.find(b=>b.id===id);
-function rentPrice(d){
-  const p=S.p; d=Math.max(1,+d||1);
-  if(d===1) return p.d1;
-  if(d<=3) return d*p.t2;
-  if(d<=6) return d*p.t4;
-  return d*p.t7;
-}
-function endOf(c){ return c.end; }
-function totalOf(c){ return c.total + (c.deliv?S.delivFee:0); }
+
+// ---------- Auth ----------
+async function showApp(){ $('login').classList.add('hide'); $('app').classList.remove('hide'); await loadAll(); }
+function showLogin(){ $('app').classList.add('hide'); $('login').classList.remove('hide'); }
+$('l-btn').onclick = async () => {
+  $('l-err').textContent='';
+  const {error} = await sb.auth.signInWithPassword({email:$('l-email').value.trim(), password:$('l-pass').value});
+  if(error) return $('l-err').textContent = 'Wrong email or password';
+  showApp();
+};
+$('logout').onclick = async () => { await sb.auth.signOut(); showLogin(); };
 
 // ---------- Navigation ----------
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
@@ -298,35 +150,55 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('main section').forEach(s=>s.classList.remove('on'));
   $(b.dataset.t).classList.add('on');
   window.scrollTo({top:0,behavior:'smooth'});
-  draw();
 });
 
-// ---------- Scooters ----------
-function bikeStats(id){
-  const bc=contracts.filter(c=>c.bikeId===id);
-  const earned=bc.reduce((a,c)=>a+totalOf(c),0);
-  return `${bc.length} rental${bc.length===1?'':'s'} · Earned: <b>${fmt(earned)} DH</b>`;
+// ---------- Load ----------
+async function loadAll(){
+  const [b,c,p] = await Promise.all([
+    sb.from('bikes').select('*').order('id'),
+    sb.from('contracts').select('*').order('id'),
+    sb.from('payments').select('*')
+  ]);
+  const err = b.error||c.error||p.error;
+  if(err) return toast('Error: '+err.message);
+  bikes=b.data; contracts=c.data; payments=p.data;
+  draw();
 }
-function renderBikes(){
-  $('bike-list').innerHTML = bikes.map(b=>`
-    <div class="row"><div><b>${esc(b.model)}</b>
-      <div class="muted">${esc(b.color)} ${b.plate?'· '+esc(b.plate):''} · ${bikeStats(b.id)}</div></div>
-      <span class="tag ${b.status==='free'?'free':'out'}">${b.status==='free'?'Available':'Rented'}</span></div>`).join('')
-    || '<div class="empty">No scooters yet</div>';
-  $('model-list').innerHTML = [...new Set([...MODELS, ...bikes.map(b=>b.model)])].map(m=>`<option value="${esc(m)}"></option>`).join('');
-}
-function addBike(){
-  const color=$('nb-color').value.trim(), plate=$('nb-plate').value.trim();
-  const model=$('nb-model').value.trim();
-  if(!model) return toast('Enter the model');
-  if(!color) return toast('Enter the color');
-  bikes.push({id:++uid, model, color, plate, status:'free'});
-  $('nb-model').value=''; $('nb-color').value=''; $('nb-plate').value='';
-  renderAll();
+function draw(){ drawHome(); drawBikes(); drawContractForm(); drawContracts(); updateTotal(); }
+
+// ---------- Home ----------
+function drawHome(){
+  const active = contracts.filter(c=>!c.returned);
+  const todayKey = new Date().toLocaleDateString('en-CA');
+  $('h-free').textContent = bikes.filter(b=>b.status==='free').length;
+  $('h-out').textContent = bikes.filter(b=>b.status!=='free').length;
+  $('h-ret').textContent = active.filter(c=>new Date(c.end_at).toLocaleDateString('en-CA')===todayKey).length;
+  $('h-cash').textContent = fmt(payments.reduce((a,p)=>a+Number(p.amount),0));
+  $('h-active').innerHTML = active.length ? active.slice(-6).reverse().map(c=>{
+    const b=bikeOf(c.bike_id);
+    return `<div class="row"><div><b>${esc(c.name)}</b><div class="muted">${esc(b?.model)} · due back ${fmtDT(c.end_at)}</div></div>
+      <span class="tag out">${fmt(c.total-paidOf(c.id))} DH left</span></div>`;
+  }).join('') : '<div class="empty">No active rentals</div>';
 }
 
+// ---------- Scooters ----------
+function drawBikes(){
+  $('bike-list').innerHTML = bikes.length ? bikes.map(b=>`
+    <div class="row"><div><b>${esc(b.model)}</b><div class="muted">${esc(b.color)}${b.plate?' · '+esc(b.plate):''}</div></div>
+    <span class="tag ${b.status==='free'?'free':'out'}">${b.status==='free'?'Available':'Rented'}</span></div>`).join('')
+    : '<div class="empty">No scooters</div>';
+}
+$('nb-add').onclick = async () => {
+  const model=$('nb-model').value.trim(), color=$('nb-color').value.trim();
+  if(!model) return toast('Enter the model');
+  if(!color) return toast('Enter the color');
+  const {error}=await sb.from('bikes').insert({model, color, plate:$('nb-plate').value.trim()||null, status:'free'});
+  if(error) return toast(error.message);
+  $('nb-model').value=''; $('nb-color').value=''; $('nb-plate').value=''; toast('Scooter added'); loadAll();
+};
+
 // ---------- Contracts ----------
-function renderFormBikes(){
+function drawContractForm(){
   const sel=$('c-bike'), prev=sel.value;
   const free=bikes.filter(b=>b.status==='free');
   sel.innerHTML = free.length ? free.map(b=>`<option value="${b.id}">${esc(b.model)} · ${esc(b.color)}</option>`).join('')
@@ -336,208 +208,94 @@ function renderFormBikes(){
     const s=new Date(); s.setMinutes(0,0,0); $('c-start').value=localISO(s);
     const e=new Date(s); e.setDate(e.getDate()+1); $('c-end').value=localISO(e);
   }
-  updTotal();
 }
-function updTotal(){
-  const d=daysBetween(); $('c-dur').textContent='Billed days: '+d;
-  const total=rentPrice(d) + ($('c-deliv').checked?S.delivFee:0);
+function updateTotal(){
+  const days=daysBetween($('c-start').value, $('c-end').value);
+  const total=priceFor(days)+($('c-deliv').checked?PRICE.deliv:0);
   const paid=+$('c-paid').value||0;
-  $('c-total').innerHTML = `Total: <b>${fmt(total)} DH</b> · Paid: ${fmt(paid)} · Balance: <b>${fmt(Math.max(total-paid,0))} DH</b>`;
+  $('c-total').innerHTML=`Days: ${days} · Total: <b>${fmt(total)} DH</b> · Balance: <b>${fmt(Math.max(total-paid,0))} DH</b>`;
 }
-function createContract(){
-  const bid=+$('c-bike').value, b=bikeOf(bid);
-  const name=$('c-name').value.trim();
-  if(!b) return toast('No scooter available');
+['c-start','c-end','c-paid'].forEach(id=>$(id).addEventListener('input',updateTotal));
+$('c-deliv').addEventListener('change',updateTotal);
+
+$('c-save').onclick = async () => {
+  const bid=+$('c-bike').value, name=$('c-name').value.trim();
+  if(!bid) return toast('No scooter available');
   if(!name) return toast('Customer name is required');
-  if(rentPrice(daysBetween())<=0) return toast('Set the prices in Agency first');
-  const days=daysBetween(); const sVal=$('c-start').value, eVal=$('c-end').value;
-  const c={id:++uid, bikeId:bid, name, phone:$('c-phone').value.trim(), cid:$('c-id').value.trim(),
-    start:sVal, end:eVal, days, total:rentPrice(days), deliv:$('c-deliv').checked,
-    paid:+$('c-paid').value||0, dep:S.p.dep, returned:false};
-  contracts.push(c);
-  if(c.paid>0) pays.push({date:todayStr(), name, amt:c.paid, cid:c.id});
-  b.status='out';
+  const days=daysBetween($('c-start').value,$('c-end').value);
+  const deliv=$('c-deliv').checked;
+  const total=priceFor(days)+(deliv?PRICE.deliv:0);
+  const {data,error}=await sb.from('contracts').insert({
+    bike_id:bid, name, phone:$('c-phone').value.trim()||null, cin:$('c-id').value.trim()||null,
+    start_at:new Date($('c-start').value).toISOString(), end_at:new Date($('c-end').value).toISOString(),
+    days, total, deliv
+  }).select().single();
+  if(error) return toast(error.message);
+  const paid=+$('c-paid').value||0;
+  if(paid>0) await sb.from('payments').insert({contract_id:data.id, amount:paid});
+  await sb.from('bikes').update({status:'out'}).eq('id',bid);
   ['c-name','c-phone','c-id'].forEach(i=>$(i).value='');
-  $('c-paid').value=0; $('c-deliv').checked=false;
-  renderAll();
-  toast('Contract saved for '+name);
+  $('c-paid').value=0; $('c-deliv').checked=false; $('c-start').value=''; $('c-end').value='';
+  toast('Contract saved');
+  await loadAll();
   document.querySelector('nav button[data-t="s-home"]').click();
-}
-// ---------- In-page dialogs (browser popups are blocked in published pages) ----------
-function ask({title,msg,input,def,ok='OK',danger=false,onOk}){
-  $('m-title').textContent=title; $('m-msg').textContent=msg||'';
-  const inp=$('m-input'); inp.style.display=input?'block':'none'; inp.value=def??'';
-  const b=$('m-ok'); b.textContent=ok; b.style.background=danger?'#c9473f':'';
-  $('modal').style.display='flex';
-  if(input) setTimeout(()=>inp.focus(),50);
-  b.onclick=()=>{ const v=input?inp.value:true; closeModal(); onOk(v); };
-}
-function closeModal(){ $('modal').style.display='none'; }
-function toast(t){
-  const el=$('toast'); el.textContent=t; el.style.display='block';
-  clearTimeout(toast._t); toast._t=setTimeout(()=>el.style.display='none',2200);
-}
-function resetAll(){
-  ask({title:'Reset all data?', msg:'All scooters, contracts and payments will be deleted. This cannot be undone.', ok:'Reset', danger:true, onOk:()=>{
-    contracts=[]; pays=[]; bikes=[]; uid=1000;
-    toast('All data cleared'); renderAll();
-  }});
-}
-function extendContract(id){
-  const c=contracts.find(x=>x.id===id); if(!c) return;
-  ask({title:'Extend rental', msg:'How many days to add?', input:true, def:1, ok:'Extend', onOk:v=>{
-    const n=+v; if(!n||n<1) return;
-    const newTotal=rentPrice(c.days+n)+(c.deliv?S.delivFee:0);
-    const extra=newTotal-totalOf(c);
-    c.days+=n; c.total+=extra;
-    const e=new Date(c.end); e.setDate(e.getDate()+n); c.end=localISO(e);
-    toast(`Extended. +${fmt(extra)} DH`); renderAll();
-  }});
-}
-function payContract(id){
-  const c=contracts.find(x=>x.id===id); if(!c) return;
-  const left=totalOf(c)-c.paid;
-  ask({title:'Payment', msg:`Balance due: ${fmt(left)} DH`, input:true, def:left, ok:'Save', onOk:v=>{
-    const amt=+v; if(!amt||amt<=0) return;
-    c.paid+=amt; pays.push({date:todayStr(), name:c.name, amt, cid:c.id});
-    toast('Payment saved'); renderAll();
-  }});
-}
-function deleteContract(id){
-  const c=contracts.find(x=>x.id===id); if(!c) return;
-  ask({title:'Delete contract?', msg:`${c.name}: its payments will be removed too.`, ok:'Delete', danger:true, onOk:()=>{
-    if(!c.returned){ const b=bikeOf(c.bikeId); if(b) b.status='free'; }
-    contracts=contracts.filter(x=>x.id!==id);
-    pays=pays.filter(p=>p.cid!==id);
-    toast('Contract deleted'); renderAll();
-  }});
-}
-function returnBike(id){
-  const c=contracts.find(x=>x.id===id); if(!c) return;
-  c.returned=true; bikeOf(c.bikeId).status='free'; renderAll();
-}
-function renderContracts(){
-  const act=contracts.filter(c=>!c.returned);
-  const old=contracts.filter(c=>c.returned);
-  const item=c=>{
-    const b=bikeOf(c.bikeId);
-    return `<div class="row"><div><b>${esc(c.name)}</b> · ${esc(b.model)}
-      <div class="muted">${fmtDT(c.start)} → ${fmtDT(endOf(c))}<br>Paid: <b>${fmt(c.paid)} DH</b> · Total: ${fmt(totalOf(c))} DH · Balance: ${fmt(totalOf(c)-c.paid)} DH</div>
-      ${c.returned?'':`<div>
+};
+
+function drawContracts(){
+  if(!contracts.length){ $('contract-list').innerHTML='<div class="empty">No contracts yet</div>'; return; }
+  $('contract-list').innerHTML = [...contracts].reverse().map(c=>{
+    const b=bikeOf(c.bike_id), paid=paidOf(c.id), bal=Number(c.total)-paid;
+    const actions = c.returned ? '' : `<div>
         <button class="sm alt" onclick="extendContract(${c.id})">Extend</button>
-        <button class="sm" onclick="payContract(${c.id})">Payment</button>
-        <button class="sm gray" onclick="returnBike(${c.id})">Return</button></div>`}
-      </div><div style="text-align:right"><span class="tag ${c.returned?'done':'out'}">${c.returned?'Returned':'Active'}</span><br>
-      <button class="sm" style="background:#c9473f;margin-top:8px" onclick="deleteContract(${c.id})">✕ Delete</button></div></div>`;
-  };
-  $('contract-list').innerHTML = contracts.length
-    ? [...act,...old].reverse().map(item).join('') : '<div class="empty">No contracts yet</div>';
+        <button class="sm" onclick="addPayment(${c.id})">Payment</button>
+        <button class="sm gray" onclick="returnContract(${c.id})">Return</button></div>`;
+    return `<div class="row"><div><b>${esc(c.name)}</b> · ${esc(b?.model)}
+      <div class="muted">${fmtDT(c.start_at)} → ${fmtDT(c.end_at)}<br>
+      Paid: <b>${fmt(paid)} DH</b> · Total: ${fmt(c.total)} DH · Balance: ${fmt(bal)} DH</div>${actions}</div>
+      <div style="text-align:right"><span class="tag ${c.returned?'done':'out'}">${c.returned?'Returned':'Active'}</span><br>
+      <button class="sm bad" onclick="deleteContract(${c.id})">✕ Delete</button></div></div>`;
+  }).join('');
 }
 
-// ---------- Clients ----------
-function renderClients(){
-  const map={};
-  contracts.forEach(c=>{
-    const key=(c.name+'|'+c.phone).toLowerCase();
-    if(!map[key]) map[key]={name:c.name, phone:c.phone, cid:c.cid, count:0};
-    map[key].count++;
-  });
-  const list=Object.values(map);
-  $('client-list').innerHTML = list.length ? list.map(z=>`
-    <div class="row"><div><b>${esc(z.name)}</b>
-      <div class="muted">${esc(z.phone||'No phone')} ${z.cid?'· '+esc(z.cid):''}</div></div>
-      <span class="tag free">${z.count} ${z.count>1?'rentals':'rental'}</span></div>`).join('')
-    : '<div class="empty">No customers yet</div>';
+async function addPayment(id){
+  const c=contracts.find(x=>x.id===id);
+  const left=Number(c.total)-paidOf(id);
+  const v=+prompt('Amount received (DH)', left); if(!v||v<=0) return;
+  const {error}=await sb.from('payments').insert({contract_id:id, amount:v});
+  if(error) return toast(error.message);
+  toast('Payment saved'); loadAll();
+}
+async function extendContract(id){
+  const c=contracts.find(x=>x.id===id);
+  const n=+prompt('How many days to add?',1); if(!n||n<1) return;
+  const days=c.days+n;
+  const end=new Date(new Date(c.end_at).getTime()+n*86400000);
+  const total=Number(c.total)+priceFor(days)-priceFor(c.days);
+  const {error}=await sb.from('contracts').update({days, end_at:end.toISOString(), total}).eq('id',id);
+  if(error) return toast(error.message);
+  toast('Rental extended'); loadAll();
+}
+async function returnContract(id){
+  const c=contracts.find(x=>x.id===id);
+  if(!confirm('Mark this scooter as returned?')) return;
+  await sb.from('contracts').update({returned:true}).eq('id',id);
+  await sb.from('bikes').update({status:'free'}).eq('id',c.bike_id);
+  toast('Scooter returned'); loadAll();
+}
+async function deleteContract(id){
+  const c=contracts.find(x=>x.id===id);
+  if(!confirm(`Delete the contract of ${c.name}? Its payments will be removed too.`)) return;
+  if(!c.returned) await sb.from('bikes').update({status:'free'}).eq('id',c.bike_id);
+  const {error}=await sb.from('contracts').delete().eq('id',id);
+  if(error) return toast(error.message);
+  toast('Contract deleted'); loadAll();
 }
 
-// ---------- Agency ----------
-function savePrices(){
-  S.p={d1:+$('p-d1').value||0, t2:+$('p-t2').value||0, t4:+$('p-t4').value||0, t7:+$('p-t7').value||0, dep:+$('p-dep').value||0};
-  renderAll();
-}
-function renderAgency(){
-  const cash=pays.reduce((a,p)=>a+p.amt,0);
-  const due=contracts.reduce((a,c)=>a+Math.max(totalOf(c)-c.paid,0),0);
-  $('a-cash').textContent=fmt(cash)+' DH';
-  $('a-due').textContent=fmt(due)+' DH';
-}
-
-// ---------- Home ----------
-function renderHome(){
-  const act=contracts.filter(c=>!c.returned);
-  $('h-free').textContent=bikes.filter(b=>b.status==='free').length;
-  $('h-out').textContent=bikes.filter(b=>b.status==='out').length;
-  $('h-ret').textContent=act.filter(c=>endOf(c).slice(0,10)===todayStr()).length;
-  $('h-cash').textContent=fmt(pays.reduce((a,p)=>a+p.amt,0));
-  $('h-active').innerHTML = act.length ? act.slice(-6).reverse().map(c=>{
-    const b=bikeOf(c.bikeId);
-    return `<div class="row"><div><b>${esc(c.name)}</b><div class="muted">${esc(b.model)} · due back ${fmtDT(endOf(c))}</div><div class="muted">Paid: <b>${fmt(c.paid)} DH</b> / Total: ${fmt(totalOf(c))} DH</div></div>
-      <span class="tag out">${fmt(totalOf(c)-c.paid)} DH left</span></div>`;
-  }).join('') : '<div class="empty">No active rentals</div>';
-}
-
-const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-function renderMonthly(){
-  const earned={}, collected={};
-  contracts.forEach(c=>{ const k=c.start.slice(0,7); earned[k]=(earned[k]||0)+totalOf(c); });
-  pays.forEach(p=>{ const k=p.date.slice(0,7); collected[k]=(collected[k]||0)+p.amt; });
-  const keys=[...new Set([...Object.keys(earned),...Object.keys(collected)])].sort().reverse();
-  $('month-list').innerHTML = keys.length ? `
-    <div class="row" style="font-size:12px;color:var(--mut)"><span>Month</span><span>Earned / Collected</span></div>` +
-    keys.map(k=>{
-      const [y,mo]=k.split('-');
-      return `<div class="row"><b>${MONTHS[+mo-1]} ${y}</b>
-        <span>${fmt(earned[k]||0)} / <b>${fmt(collected[k]||0)}</b></span></div>`;
-    }).join('') : '<div class="empty">No income yet</div>';
-}
-let DB=null, READY=false;
-function save(){
-  if(!DB||!READY) return;
-  DB.doc("state/main").set({S, bikes, contracts, pays, uid}).catch(()=>toast('Could not save. Check connection.'));
-}
-function renderAll(){ save(); draw(); }
-function loadState(d){
-  S=d.S||S; bikes=d.bikes||[]; contracts=d.contracts||[]; pays=d.pays||[]; uid=d.uid||uid;
-}
-function draw(){
-  renderBikes(); renderFormBikes(); renderContracts(); renderClients(); renderAgency(); renderHome(); renderMonthly();
-  $('p-d1').value=S.p.d1; $('p-t2').value=S.p.t2; $('p-t4').value=S.p.t4; $('p-t7').value=S.p.t7; $('p-dep').value=S.p.dep;
-}
-function applySeed(){
-SEED.forEach(([name,m,color,phone,start,end,days,total,act])=>{
-  const b=bikes.find(x=>x.model===MODEL_OF[m]&&x.color===color);
-  if(!b) return;
-  const c={id:++uid,bikeId:b.id,name,phone,cid:"",start,end,days,total,deliv:false,paid:total,dep:0,returned:!act};
-  contracts.push(c);
-  pays.push({date:start.slice(0,10),name,amt:total,cid:c.id});
-  if(act) b.status='out';
-});
-}
-async function boot(){
-  draw();
-  const cl=window.claude;
-  const db = cl ? await cl.use("db") : null;
-  if(!db){ applySeed(); READY=true; draw(); return; }
-  DB=db;
-  db.doc("state/main").onSnapshot(snap=>{
-    if(snap.metadata.hasPendingWrites) return;
-    if(snap.exists){ loadState(snap.data()); READY=true; draw(); }
-    else if(!snap.metadata.fromCache){ applySeed(); READY=true; draw(); save(); }
-  }, ()=>toast('Connection problem'));
-}
-boot();
+// ---------- Start ----------
+(async () => {
+  const {data:{session}} = await sb.auth.getSession();
+  if(session) showApp(); else showLogin();
+})();
 </script>
-<div id="modal" onclick="if(event.target===this)closeModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:50;align-items:center;justify-content:center;padding:20px">
-  <div style="background:#fff;border-radius:18px;padding:18px;width:100%;max-width:360px;box-shadow:0 10px 30px rgba(0,0,0,.2)">
-    <b id="m-title" style="font-size:16px"></b>
-    <div id="m-msg" class="muted" style="margin-top:6px;font-size:13px"></div>
-    <input id="m-input" type="number" style="margin-top:12px;display:none">
-    <div style="display:flex;gap:8px;margin-top:14px">
-      <button class="btn" style="background:#9a9aa6;margin-top:0" onclick="closeModal()">Cancel</button>
-      <button class="btn" id="m-ok" style="margin-top:0">OK</button>
-    </div>
-  </div>
-</div>
-<div id="toast" style="display:none;position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#2b2b2b;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;white-space:nowrap"></div>
 </body>
 </html>
