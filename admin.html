@@ -92,14 +92,14 @@ tr:last-child td{border-bottom:0}
 /* Mobile */
 @media(max-width:900px){
   .layout{flex-direction:column}
-  aside{position:fixed;bottom:12px;left:12px;right:12px;top:auto;width:auto;background:#fff;color:var(--brand);border-radius:26px;box-shadow:0 8px 24px rgba(20,25,40,.18);flex-direction:row;align-items:center;gap:4px;padding:8px 8px;z-index:20;overflow:visible}
+  aside{position:sticky;top:0;bottom:auto;left:auto;right:auto;width:100%;background:#fff;color:var(--brand);border-radius:0;box-shadow:0 2px 10px rgba(20,25,40,.10);flex-direction:row;align-items:center;gap:4px;padding:8px 8px;z-index:20;overflow:visible}
   .brand{display:none}
   aside nav{flex-direction:row;flex:1;justify-content:space-around;gap:2px}
   aside nav button{color:#555;padding:8px 6px;font-size:12px;text-align:center;flex:1;white-space:nowrap}
   aside nav button:hover{background:none}
   aside nav button.on{background:var(--brand);color:#fff;border-radius:18px;font-weight:600}
   aside #logout{margin:0;padding:8px 10px;font-size:12px;background:#eef0f5;color:var(--ink);white-space:nowrap}
-  main{margin-left:0;padding:16px 16px 120px}
+  main{margin-left:0;padding:16px 16px 40px}
   .grid4{grid-template-columns:1fr 1fr}
   .two,.form-grid{grid-template-columns:1fr}
   .topbar h1{font-size:20px}
@@ -287,7 +287,7 @@ const localISO = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate
 const dayKey = iso => { const d=new Date(iso); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
 const monthKey = iso => { const d=new Date(iso); return `${d.getFullYear()}-${pad(d.getMonth()+1)}`; };
 const todayKey = () => dayKey(new Date());
-const banner = (msg, ok=false) => { const b=$('banner'); b.textContent=msg; b.style.background=ok?'#2e9e6a':'#c9473f'; b.style.display='block'; };
+const banner = (msg, ok=false) => { const b=$('banner'); b.textContent=ok?msg:msg+'  (tap to retry)'; b.style.background=ok?'#2e9e6a':'#c9473f'; b.style.display='block'; b.onclick=()=>{ if(!ok) location.reload(); }; };
 const toast = t => { const el=$('toast'); el.textContent=t; el.style.display='block'; clearTimeout(toast._t); toast._t=setTimeout(()=>el.style.display='none',2200); };
 
 function priceFor(d){ d=Math.max(1,d); return d===1?S.d1 : d<=3? d*S.t2 : d<=6? d*S.t4 : d*S.t7; }
