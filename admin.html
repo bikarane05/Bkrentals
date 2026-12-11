@@ -9,6 +9,7 @@
 <style>
 :root{--brand:#6b2a14;--accent:#e0793a;--ok:#2e9e6a;--bad:#c9473f;--bg:#f4f5f9;--ink:#1f2330;--mut:#7b8190;--line:#e8eaf0}
 *{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
 body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
 .hide{display:none!important}
 .ico svg{width:20px;height:20px}
@@ -55,7 +56,7 @@ input:focus,select:focus{outline:2px solid #f1c4a5;border-color:var(--accent)}
 .total{background:#fdf6f0;border:1px dashed #efc2a2;border-radius:10px;padding:10px 12px;font-size:13px}
 .err{color:var(--bad);font-size:13px;margin-top:8px}
 
-.ccard{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:#fff}
+.ccard{min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:#fff}
 .chead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
 .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;font-size:13px;line-height:1.5}
 .cgrid span{display:block;color:var(--mut);font-size:11px;margin-bottom:2px}
@@ -100,8 +101,12 @@ tr:last-child td{border-bottom:0}
   aside nav button.on{background:var(--brand);color:#fff;border-radius:18px;font-weight:600}
   aside #logout{margin:0;padding:8px 10px;font-size:12px;background:#eef0f5;color:var(--ink);white-space:nowrap}
   main{margin-left:0;padding:16px 16px 40px}
-  .grid4{grid-template-columns:1fr 1fr}
-  .two,.form-grid{grid-template-columns:1fr}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .two,.form-grid{grid-template-columns:minmax(0,1fr)}
+  .cgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .stat{min-width:0;padding:14px;gap:10px}
+  .stat b{font-size:18px}
+  .ico{width:36px;height:36px}
   .topbar h1{font-size:20px}
   .tbl table, .tbl tbody, .tbl tr, .tbl td{display:block;width:100%}
   .tbl thead{display:none}
