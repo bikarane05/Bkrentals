@@ -153,6 +153,7 @@ nav button.on{color:var(--brand);font-weight:700}
   </nav>
 </div>
 
+<div id="banner" style="display:none;position:fixed;top:0;left:0;right:0;padding:10px 14px;color:#fff;font-size:13px;z-index:70;text-align:center"></div>
 <div id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -174,6 +175,7 @@ const localISO = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate
 const dayKey = iso => { const d=new Date(iso); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
 const monthKey = iso => { const d=new Date(iso); return `${d.getFullYear()}-${pad(d.getMonth()+1)}`; };
 const todayKey = () => dayKey(new Date());
+const banner = (msg, ok=false) => { const b=$('banner'); b.textContent=msg; b.style.background=ok?'#2e9e6a':'#c9473f'; b.style.display='block'; };
 const toast = t => { const el=$('toast'); el.textContent=t; el.style.display='block'; clearTimeout(toast._t); toast._t=setTimeout(()=>el.style.display='none',2200); };
 
 function priceFor(d){ d=Math.max(1,d); return d===1?S.d1 : d<=3? d*S.t2 : d<=6? d*S.t4 : d*S.t7; }
@@ -207,17 +209,23 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
 
 // ---------- Load ----------
 async function loadAll(){
-  const [b,c,p,s] = await Promise.all([
-    sb.from('bikes').select('*').order('id'),
-    sb.from('contracts').select('*').order('id'),
-    sb.from('payments').select('*'),
-    sb.from('settings').select('*').eq('id',1).maybeSingle()
-  ]);
-  const err = b.error || c.error || p.error;
-  if(err) return toast('Error: '+err.message);
-  bikes = b.data; contracts = c.data; payments = p.data;
-  if(s.data) S = {d1:+s.data.d1, t2:+s.data.t2, t4:+s.data.t4, t7:+s.data.t7, dep:+s.data.dep, deliv_fee:+s.data.deliv_fee};
-  draw();
+  try{
+    const [b,c,p,s] = await Promise.all([
+      sb.from('bikes').select('*').order('id'),
+      sb.from('contracts').select('*').order('id'),
+      sb.from('payments').select('*'),
+      sb.from('settings').select('*').eq('id',1).maybeSingle()
+    ]);
+    const err = b.error || c.error || p.error || s.error;
+    if(err){ banner('Supabase error: '+err.message); return; }
+    bikes = b.data||[]; contracts = c.data||[]; payments = p.data||[];
+    if(s.data) S = {d1:+s.data.d1, t2:+s.data.t2, t4:+s.data.t4, t7:+s.data.t7, dep:+s.data.dep, deliv_fee:+s.data.deliv_fee};
+    draw();
+    banner(`Loaded: ${bikes.length} scooters · ${contracts.length} contracts · ${payments.length} payments`, true);
+    setTimeout(()=>$('banner').style.display='none', 6000);
+  }catch(e){
+    banner('Page error: '+(e && e.message ? e.message : e));
+  }
 }
 function draw(){ drawHome(); drawBikes(); drawContractForm(); drawContracts(); drawClients(); drawAgency(); updateTotal(); }
 
