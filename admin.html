@@ -351,14 +351,19 @@ function drawHome(){
   $('h-out').textContent = bikes.filter(b=>b.status!=='free').length;
   $('h-ret').textContent = active.filter(c=>dayKey(c.end_at)===today).length;
   $('h-cash').textContent = fmt(payments.reduce((a,p)=>a+Number(p.amount),0));
-  $('h-active').innerHTML = active.length ? `<table>
-    <thead><tr><th>Client</th><th>Scooter</th><th>Due back</th><th class="num">Paid</th><th class="num">Total</th><th class="num">Balance</th></tr></thead>
-    <tbody>${active.slice().reverse().slice(0,10).map(c=>{
-      const b=bikeOf(c.bike_id);
-      return `<tr><td class="cell-main name">${esc(c.name)}</td><td data-label="Scooter">${esc(b?.model)}</td><td data-label="Due back">${fmtDT(c.end_at)}</td>
-        <td class="num" data-label="Paid">${fmt(paidOf(c.id))}</td><td class="num" data-label="Total">${fmt(c.total)}</td>
-        <td class="num" data-label="Balance"><span class="pill p-out">${fmt(balOf(c))} DH</span></td></tr>`;
-    }).join('')}</tbody></table>` : '<div class="empty">No active rentals</div>';
+  $('h-active').innerHTML = active.length ? active.slice().reverse().slice(0,10).map(c=>{
+    const b=bikeOf(c.bike_id);
+    return `<div class="ccard">
+      <div class="chead">
+        <div><div class="name">${esc(c.name)}</div><div class="sub">${esc(b?.model)}</div></div>
+        <span class="pill p-out">${fmt(balOf(c))} DH left</span>
+      </div>
+      <div class="cgrid">
+        <div><span>Due back</span>${fmtDT(c.end_at)}</div>
+        <div><span>Paid / Total</span>${fmt(paidOf(c.id))} / ${fmt(c.total)} DH</div>
+      </div>
+    </div>`;
+  }).join('') : '<div class="empty">No active rentals</div>';
 }
 
 // ---------- Scooters ----------
@@ -523,12 +528,16 @@ function drawAgency(){
   contracts.forEach(c=>{ const k=monthKey(c.start_at); earned[k]=(earned[k]||0)+Number(c.total); });
   payments.forEach(p=>{ const k=monthKey(p.paid_at); got[k]=(got[k]||0)+Number(p.amount); });
   const keys=[...new Set([...Object.keys(earned),...Object.keys(got)])].sort().reverse();
-  $('month-list').innerHTML = keys.length ? `<table>
-    <thead><tr><th>Month</th><th class="num">Earned (DH)</th><th class="num">Collected (DH)</th></tr></thead>
-    <tbody>${keys.map(k=>{
-      const [y,mo]=k.split('-');
-      return `<tr><td class="name">${MONTHS[+mo-1]} ${y}</td><td class="num">${fmt(earned[k]||0)}</td><td class="num">${fmt(got[k]||0)}</td></tr>`;
-    }).join('')}</tbody></table>` : '<div class="empty">No income yet</div>';
+  $('month-list').innerHTML = keys.length ? keys.map(k=>{
+    const [y,mo]=k.split('-');
+    return `<div class="ccard">
+      <div class="chead"><div class="name">${MONTHS[+mo-1]} ${y}</div></div>
+      <div class="cgrid">
+        <div><span>Earned</span><b>${fmt(earned[k]||0)} DH</b></div>
+        <div><span>Collected</span><b>${fmt(got[k]||0)} DH</b></div>
+      </div>
+    </div>`;
+  }).join('') : '<div class="empty">No income yet</div>';
 }
 $('p-save').onclick = async () => {
   const row = {id:1, d1:+$('p-d1').value||0, t2:+$('p-t2').value||0, t4:+$('p-t4').value||0,
