@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no">
 <title>BK MOTO Admin</title>
 <style>
 :root{--brand:#6b2a14;--accent:#e0793a;--ok:#2e9e6a;--bad:#c9473f;--bg:#f4f5f9;--ink:#1f2330;--mut:#7b8190;--line:#e8eaf0}
@@ -20,6 +21,7 @@ body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(-
 .layout{display:flex;min-height:100vh}
 aside{width:240px;background:var(--brand);color:#fff;position:fixed;top:0;bottom:0;left:0;padding:22px 14px;display:flex;flex-direction:column;gap:6px}
 .brand{font-weight:700;font-size:17px;padding:4px 10px 22px}
+#logout{margin-top:auto}
 .brand small{display:block;font-weight:400;opacity:.7;font-size:12px;margin-top:2px}
 aside nav{display:flex;flex-direction:column;gap:4px}
 aside nav button{background:none;border:0;color:rgba(255,255,255,.8);text-align:left;padding:10px 12px;border-radius:10px;font:inherit;font-size:14px;cursor:pointer}
@@ -80,16 +82,18 @@ tr:last-child td{border-bottom:0}
 
 /* Mobile */
 @media(max-width:900px){
-    .layout{flex-direction:column}
-  aside{position:static;width:auto;flex-direction:row;align-items:center;gap:8px;padding:10px 12px;overflow-x:auto}
-  .brand{padding:0 8px 0 0;font-size:15px;white-space:nowrap}
-  .brand small{display:none}
-  aside nav{flex-direction:row;gap:6px}
-  aside nav button{white-space:nowrap;padding:8px 12px}
-  aside #logout{margin-left:auto;white-space:nowrap}
-  main{margin-left:0;padding:16px}
+  .layout{flex-direction:column}
+  aside{position:fixed;bottom:12px;left:12px;right:12px;top:auto;width:auto;background:#fff;color:var(--brand);border-radius:26px;box-shadow:0 8px 24px rgba(20,25,40,.18);flex-direction:row;align-items:center;gap:4px;padding:8px 8px;z-index:20;overflow:visible}
+  .brand{display:none}
+  aside nav{flex-direction:row;flex:1;justify-content:space-around;gap:2px}
+  aside nav button{color:#555;padding:8px 6px;font-size:12px;text-align:center;flex:1;white-space:nowrap}
+  aside nav button:hover{background:none}
+  aside nav button.on{background:var(--brand);color:#fff;border-radius:18px;font-weight:600}
+  aside #logout{margin:0;padding:8px 10px;font-size:12px;background:#eef0f5;color:var(--ink);white-space:nowrap}
+  main{margin-left:0;padding:16px 16px 120px}
   .grid4{grid-template-columns:1fr 1fr}
   .two,.form-grid{grid-template-columns:1fr}
+  .topbar h1{font-size:20px}
 }
 </style>
 </head>
@@ -119,7 +123,7 @@ tr:last-child td{border-bottom:0}
       <button data-t="s-clients">Clients</button>
       <button data-t="s-agency">Agency</button>
     </nav>
-    <button class="btn ghost" id="logout" style="margin-top:auto">Logout</button>
+    <button class="btn ghost" id="logout">Logout</button>
   </aside>
 
   <main>
