@@ -498,12 +498,17 @@ function drawClients(){
     map[k].count++; map[k].spent+=Number(c.total);
   });
   const list=Object.values(map).sort((a,b)=>b.count-a.count);
-  $('client-list').innerHTML = list.length ? `<table>
-    <thead><tr><th>Customer</th><th>Phone</th><th>ID</th><th class="num">Rentals</th><th class="num">Spent (DH)</th></tr></thead>
-    <tbody>${list.map(z=>`<tr>
-      <td class="name">${esc(z.name)}</td><td>${esc(z.phone||'—')}</td><td>${esc(z.cin||'—')}</td>
-      <td class="num">${z.count}</td><td class="num">${fmt(z.spent)}</td>
-    </tr>`).join('')}</tbody></table>` : '<div class="empty">No customers yet</div>';
+  $('client-list').innerHTML = list.length ? list.map(z=>`
+    <div class="ccard">
+      <div class="chead">
+        <div><div class="name">${esc(z.name)}</div><div class="sub">${esc(z.phone||'No phone')}</div></div>
+        <span class="pill p-ok">${z.count} ${z.count>1?'rentals':'rental'}</span>
+      </div>
+      <div class="cgrid">
+        <div><span>ID</span>${esc(z.cin||'—')}</div>
+        <div><span>Total spent</span><b>${fmt(z.spent)} DH</b></div>
+      </div>
+    </div>`).join('') : '<div class="empty">No customers yet</div>';
 }
 
 // ---------- Agency ----------
