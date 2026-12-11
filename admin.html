@@ -55,8 +55,17 @@ input:focus,select:focus{outline:2px solid #f1c4a5;border-color:var(--accent)}
 .total{background:#fdf6f0;border:1px dashed #efc2a2;border-radius:10px;padding:10px 12px;font-size:13px}
 .err{color:var(--bad);font-size:13px;margin-top:8px}
 
+.ccard{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:#fff}
+.chead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;font-size:13px;line-height:1.5}
+.cgrid span{display:block;color:var(--mut);font-size:11px;margin-bottom:2px}
+.ccard .act{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}
+.ccard .act button{padding:8px 12px;border:0;border-radius:8px;font:inherit;font-size:12px;font-weight:600;color:#fff;background:var(--brand);cursor:pointer}
+.ccard .act .o{background:var(--accent)}.ccard .act .g{background:#9aa0ae}.ccard .act .r{background:var(--bad)}
+
 /* Tables */
 .tbl{overflow-x:auto}
+.cell-main .name{font-size:14px}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th{text-align:left;color:var(--mut);font-weight:500;font-size:12px;padding:10px 12px;border-bottom:1px solid var(--line);background:#fafbfd;white-space:nowrap}
 td{padding:12px;border-bottom:1px solid #f1f2f6;vertical-align:middle}
@@ -94,6 +103,18 @@ tr:last-child td{border-bottom:0}
   .grid4{grid-template-columns:1fr 1fr}
   .two,.form-grid{grid-template-columns:1fr}
   .topbar h1{font-size:20px}
+  .tbl table, .tbl tbody, .tbl tr, .tbl td{display:block;width:100%}
+  .tbl thead{display:none}
+  .tbl tr{border-bottom:1px solid #f1f2f6;padding:12px 0}
+  .tbl tr:last-child{border-bottom:0}
+  .tbl td{border:0;padding:5px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:right;white-space:normal}
+  .tbl td::before{content:attr(data-label);color:var(--mut);font-size:12px;text-align:left;flex:none}
+  .tbl td.cell-main{display:block;text-align:left;padding-bottom:8px}
+  .tbl td.cell-main::before{content:none}
+  .tbl td.cell-actions{display:block;padding-top:8px}
+  .tbl td.cell-actions .act{justify-content:flex-start}
+  .tbl td.cell-actions .act button{padding:8px 12px;font-size:13px}
+  .tbl td .sub{display:block}
 }
 </style>
 </head>
@@ -334,9 +355,9 @@ function drawHome(){
     <thead><tr><th>Client</th><th>Scooter</th><th>Due back</th><th class="num">Paid</th><th class="num">Total</th><th class="num">Balance</th></tr></thead>
     <tbody>${active.slice().reverse().slice(0,10).map(c=>{
       const b=bikeOf(c.bike_id);
-      return `<tr><td class="name">${esc(c.name)}</td><td>${esc(b?.model)}</td><td>${fmtDT(c.end_at)}</td>
-        <td class="num">${fmt(paidOf(c.id))}</td><td class="num">${fmt(c.total)}</td>
-        <td class="num"><span class="pill p-out">${fmt(balOf(c))} DH</span></td></tr>`;
+      return `<tr><td class="cell-main name">${esc(c.name)}</td><td data-label="Scooter">${esc(b?.model)}</td><td data-label="Due back">${fmtDT(c.end_at)}</td>
+        <td class="num" data-label="Paid">${fmt(paidOf(c.id))}</td><td class="num" data-label="Total">${fmt(c.total)}</td>
+        <td class="num" data-label="Balance"><span class="pill p-out">${fmt(balOf(c))} DH</span></td></tr>`;
     }).join('')}</tbody></table>` : '<div class="empty">No active rentals</div>';
 }
 
@@ -410,25 +431,27 @@ $('c-save').onclick = async () => {
 
 function drawContracts(){
   if(!contracts.length){ $('contract-list').innerHTML='<div class="empty">No contracts yet</div>'; return; }
-  $('contract-list').innerHTML = `<table>
-    <thead><tr><th>Client</th><th>Scooter</th><th>Period</th><th class="num">Paid</th><th class="num">Total</th><th class="num">Balance</th><th>Status</th><th>Actions</th></tr></thead>
-    <tbody>${[...contracts].reverse().map(c=>{
-      const b=bikeOf(c.bike_id);
-      const actions = c.returned ? '' : `
-        <button class="o" onclick="extendContract(${c.id})">Extend</button>
-        <button onclick="addPayment(${c.id})">Payment</button>
-        <button class="g" onclick="returnContract(${c.id})">Return</button>`;
-      return `<tr>
-        <td><div class="name">${esc(c.name)}</div><div class="sub">${esc(c.phone||'')}</div></td>
-        <td>${esc(b?.model)}<div class="sub">${esc(b?.color)}</div></td>
-        <td>${fmtDT(c.start_at)}<div class="sub">→ ${fmtDT(c.end_at)}</div></td>
-        <td class="num">${fmt(paidOf(c.id))}</td>
-        <td class="num">${fmt(c.total)}</td>
-        <td class="num">${fmt(balOf(c))}</td>
-        <td>${statusPill(!c.returned)}</td>
-        <td><div class="act">${actions}<button class="r" onclick="deleteContract(${c.id})">Delete</button></div></td>
-      </tr>`;
-    }).join('')}</tbody></table>`;
+  $('contract-list').innerHTML = [...contracts].reverse().map(c=>{
+    const b=bikeOf(c.bike_id), paid=paidOf(c.id), bal=balOf(c);
+    const actions = c.returned ? '' : `
+      <button class="o" onclick="extendContract(${c.id})">Extend</button>
+      <button onclick="addPayment(${c.id})">Payment</button>
+      <button class="g" onclick="returnContract(${c.id})">Return</button>`;
+    return `<div class="ccard">
+      <div class="chead">
+        <div><div class="name">${esc(c.name)}</div><div class="sub">${esc(c.phone||'No phone')}</div></div>
+        ${statusPill(!c.returned)}
+      </div>
+      <div class="cgrid">
+        <div><span>Scooter</span>${esc(b?.model)} · ${esc(b?.color)}</div>
+        <div><span>Period</span>${fmtDT(c.start_at)}<br>→ ${fmtDT(c.end_at)}</div>
+        <div><span>Paid</span>${fmt(paid)} DH</div>
+        <div><span>Total</span>${fmt(c.total)} DH</div>
+        <div><span>Balance</span><b>${fmt(bal)} DH</b></div>
+      </div>
+      <div class="act">${actions}<button class="r" onclick="deleteContract(${c.id})">Delete</button></div>
+    </div>`;
+  }).join('');
 }
 async function addPayment(id){
   const c=contracts.find(x=>x.id===id);
