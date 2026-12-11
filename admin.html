@@ -366,13 +366,17 @@ function drawBikes(){
   $('f-total').textContent = bikes.length;
   $('f-free').textContent = bikes.filter(b=>b.status==='free').length;
   $('f-out').textContent = bikes.filter(b=>b.status!=='free').length;
-  $('bike-list').innerHTML = bikes.length ? `<table>
-    <thead><tr><th>Model</th><th>Color</th><th>Plate</th><th class="num">Rentals</th><th class="num">Earned (DH)</th><th>Status</th></tr></thead>
-    <tbody>${bikes.map(b=>`<tr>
-      <td class="name">${esc(b.model)}</td><td>${esc(b.color)}</td><td>${esc(b.plate||'—')}</td>
-      <td class="num">${countOf(b.id)}</td><td class="num">${fmt(earnedOf(b.id))}</td>
-      <td><span class="pill ${b.status==='free'?'p-ok':'p-out'}">${b.status==='free'?'Available':'Rented'}</span></td>
-    </tr>`).join('')}</tbody></table>` : '<div class="empty">No scooters</div>';
+  $('bike-list').innerHTML = bikes.length ? bikes.map(b=>`
+    <div class="ccard">
+      <div class="chead">
+        <div><div class="name">${esc(b.model)}</div><div class="sub">${esc(b.color)}${b.plate?' · '+esc(b.plate):''}</div></div>
+        <span class="pill ${b.status==='free'?'p-ok':'p-out'}">${b.status==='free'?'Available':'Rented'}</span>
+      </div>
+      <div class="cgrid">
+        <div><span>Rentals</span>${countOf(b.id)}</div>
+        <div><span>Earned</span><b>${fmt(earnedOf(b.id))} DH</b></div>
+      </div>
+    </div>`).join('') : '<div class="empty">No scooters</div>';
   const models = [...new Set(bikes.map(b=>b.model).concat(['Cappuccino Tiamo','Austin Rebecca S']))];
   $('model-list').innerHTML = models.map(m=>`<option value="${esc(m)}"></option>`).join('');
 }
@@ -537,4 +541,3 @@ $('p-save').onclick = async () => {
 </script>
 </body>
 </html>
-
