@@ -214,6 +214,8 @@ tr:last-child td{border-bottom:0}
           <div class="kv"><span>Total scooters</span><b id="f-total">0</b></div>
           <div class="kv"><span>Available</span><b id="f-free">0</b></div>
           <div class="kv"><span>Rented</span><b id="f-out">0</b></div>
+          <div class="kv"><span>Total earned (DH)</span><b id="f-earned">0</b></div>
+          <div class="kv"><span>Total rentals</span><b id="f-rentals">0</b></div>
         </div>
       </div>
       <div class="card">
@@ -226,7 +228,17 @@ tr:last-child td{border-bottom:0}
     <section id="s-clients">
       <div class="card">
         <h3>Customers</h3>
-        <div class="tbl" id="client-list"></div>
+        <div class="form-grid" style="margin-bottom:14px">
+          <div><input id="cl-search" placeholder="Search name or phone"></div>
+          <div>
+            <select id="cl-sort">
+              <option value="spent">Sort: Most spent</option>
+              <option value="count">Sort: Most rentals</option>
+              <option value="name">Sort: Name A-Z</option>
+            </select>
+          </div>
+        </div>
+        <div id="client-list"></div>
       </div>
     </section>
 
@@ -376,6 +388,8 @@ function drawBikes(){
   $('f-total').textContent = bikes.length;
   $('f-free').textContent = bikes.filter(b=>b.status==='free').length;
   $('f-out').textContent = bikes.filter(b=>b.status!=='free').length;
+  $('f-earned').textContent = fmt(bikes.reduce((a,b)=>a+earnedOf(b.id),0));
+  $('f-rentals').textContent = contracts.length;
   $('bike-list').innerHTML = bikes.length ? bikes.map(b=>`
     <div class="ccard">
       <div class="chead">
@@ -507,7 +521,13 @@ function drawClients(){
     if(!map[k]) map[k]={name:c.name, phone:c.phone, cin:c.cin, count:0, spent:0};
     map[k].count++; map[k].spent+=Number(c.total);
   });
-  const list=Object.values(map).sort((a,b)=>b.count-a.count);
+  let list=Object.values(map);
+  const q=($('cl-search')?.value||'').trim().toLowerCase();
+  if(q) list=list.filter(z=>(z.name||'').toLowerCase().includes(q) || (z.phone||'').toLowerCase().includes(q));
+  const sort=$('cl-sort')?.value||'spent';
+  if(sort==='count') list.sort((a,b)=>b.count-a.count || b.spent-a.spent);
+  else if(sort==='name') list.sort((a,b)=>a.name.localeCompare(b.name));
+  else list.sort((a,b)=>b.spent-a.spent || b.count-a.count);
   $('client-list').innerHTML = list.length ? list.map(z=>`
     <div class="ccard">
       <div class="chead">
@@ -518,8 +538,10 @@ function drawClients(){
         <div><span>ID</span>${esc(z.cin||'—')}</div>
         <div><span>Total spent</span><b>${fmt(z.spent)} DH</b></div>
       </div>
-    </div>`).join('') : '<div class="empty">No customers yet</div>';
+    </div>`).join('') : '<div class="empty">No customers found</div>';
 }
+$('cl-search').addEventListener('input', drawClients);
+$('cl-sort').addEventListener('change', drawClients);
 
 // ---------- Agency ----------
 function drawAgency(){
