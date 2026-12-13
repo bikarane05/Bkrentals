@@ -256,6 +256,19 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:6px;z-index:6
 @media(prefers-reduced-motion:reduce){#xsnow{display:none}}
 .xsanta{position:absolute;bottom:128px;right:18px;top:auto;width:84px;height:auto;opacity:1;pointer-events:none;z-index:0}
 .pbox>div{position:relative;z-index:1}
+
+
+.xtree{display:none}
+@media(max-width:700px){.hero{position:relative}.hero .w{position:relative;z-index:1}.xtree{display:block;position:absolute;top:34px;right:10px;width:36%;height:auto;z-index:0;pointer-events:none}}
+.xb{animation:xblink 1.4s ease-in-out infinite}
+.xb.xb1{animation-delay:.35s}.xb.xb2{animation-delay:.7s}.xb.xb3{animation-delay:1.05s}
+.xstar{animation:xglow 2.2s ease-in-out infinite;transform-origin:100px 40px}
+@keyframes xblink{0%,100%{opacity:.3;filter:none}50%{opacity:1;filter:drop-shadow(0 0 4px currentColor)}}
+@keyframes xglow{0%,100%{opacity:.75}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.xb,.xstar{animation:none}}
+
+.x3dc{display:none;pointer-events:none}
+@media(max-width:700px){.x3dc{position:absolute;top:80px;right:2px;width:48%;aspect-ratio:1/1;height:auto;z-index:0;background:radial-gradient(closest-side,rgba(255,209,102,.22),rgba(255,209,102,0))}.x3dc.on{display:block}}
 </style>
 </head>
 <body>
@@ -265,7 +278,35 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:6px;z-index:6
   <div class="nr"><div class="lang" id="cur"><button class="lt" type="button" id="curbtn" aria-haspopup="true" aria-expanded="false" aria-label="Devise / Currency"><span id="cc">MAD</span></button><div class="lm" role="menu"><button type="button" data-c="MAD" role="menuitem">MAD (DH)</button><button type="button" data-c="EUR" role="menuitem">€ EUR</button><button type="button" data-c="USD" role="menuitem">$ USD</button></div></div><div class="lang" id="lang"><button class="lt" type="button" id="lgbtn" aria-haspopup="true" aria-expanded="false" aria-label="Langue / Language"><span id="lc">FR</span></button><div class="lm" role="menu"><button type="button" data-l="fr" role="menuitem">Français</button><button type="button" data-l="en" role="menuitem">English</button><button type="button" data-l="de" role="menuitem">Deutsch</button><button type="button" data-l="es" role="menuitem">Español</button><button type="button" data-l="it" role="menuitem">Italiano</button></div></div><button class="btn sm" type="button" data-open="cap" data-t="bk">Réserver</button></div>
 </nav>
 
-<header class="hero"><div class="w">
+<header class="hero"><canvas class="x3dc" id="x3dc" aria-hidden="true"></canvas><svg class="xtree" viewBox="0 0 200 260" aria-hidden="true" focusable="false"><defs>
+<radialGradient id="xt3-halo" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#ffd166" stop-opacity=".4"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient>
+<linearGradient id="xt3-t1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5fe0a0"/><stop offset=".45" stop-color="#1f9a60"/><stop offset="1" stop-color="#06341f"/></linearGradient>
+<linearGradient id="xt3-t2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4fd394"/><stop offset=".5" stop-color="#17804f"/><stop offset="1" stop-color="#052c19"/></linearGradient>
+<linearGradient id="xt3-t3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#46c987"/><stop offset=".5" stop-color="#137046"/><stop offset="1" stop-color="#041f12"/></linearGradient>
+<linearGradient id="xt3-t4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3fbf7a"/><stop offset=".5" stop-color="#10663d"/><stop offset="1" stop-color="#031b10"/></linearGradient>
+<linearGradient id="xt3-trunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a6238"/><stop offset=".5" stop-color="#6b3d1e"/><stop offset="1" stop-color="#3a200f"/></linearGradient>
+<linearGradient id="xt3-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#f4b93e"/><stop offset="1" stop-color="#9a6410"/></linearGradient>
+<linearGradient id="xt3-gift" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5a6e"/><stop offset=".5" stop-color="#c8102e"/><stop offset="1" stop-color="#6e0716"/></linearGradient>
+<filter id="xt3-blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="xt3-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6"/></filter>
+<radialGradient id="xt3-sph-e0313f" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#e0313f"/><stop offset="1" stop-color="#5a0812"/></radialGradient><radialGradient id="xt3-sph-ffc13d" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#ffc13d"/><stop offset="1" stop-color="#8a5a00"/></radialGradient><radialGradient id="xt3-sph-4aa3ff" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#4aa3ff"/><stop offset="1" stop-color="#0b2c63"/></radialGradient>
+</defs>
+<circle cx="100" cy="130" r="120" fill="url(#xt3-halo)"/>
+<ellipse cx="100" cy="246" rx="62" ry="7" fill="#000" opacity=".35" filter="url(#xt3-soft)"/>
+<rect x="91" y="216" width="18" height="26" rx="3" fill="url(#xt3-trunk)"/>
+<path d="M100 36 L138 92 Q120 99 110 92 Q100 101 90 92 Q80 99 62 92 Z" fill="url(#xt3-t1)"/>
+<path d="M100 68 L152 134 Q132 143 120 134 Q110 144 100 134 Q90 144 80 134 Q68 143 48 134 Z" fill="url(#xt3-t2)"/>
+<path d="M100 106 L166 178 Q146 187 132 178 Q116 189 100 178 Q84 189 68 178 Q54 187 34 178 Z" fill="url(#xt3-t3)"/>
+<path d="M100 142 L178 218 Q156 229 138 218 Q120 229 100 218 Q80 229 62 218 Q44 229 22 218 Z" fill="url(#xt3-t4)"/>
+<path d="M48 134 Q100 150 152 134" stroke="#000" stroke-opacity=".25" stroke-width="3" fill="none" filter="url(#xt3-soft)"/>
+<path d="M50 130 Q100 158 150 130 M36 176 Q100 206 164 176" stroke="url(#xt3-gold)" stroke-width="2" stroke-dasharray="3 4" fill="none"/>
+<g class="xb xb0"><circle cx="100" cy="62" r="7.5" fill="#ffd166" opacity=".35" filter="url(#xt3-blur)"/><circle cx="100" cy="62" r="3" fill="#ffd166"/><circle cx="99" cy="61" r="1" fill="#fff"/></g><g class="xb xb1"><circle cx="76" cy="96" r="7.5" fill="#7cf0ff" opacity=".35" filter="url(#xt3-blur)"/><circle cx="76" cy="96" r="3" fill="#7cf0ff"/><circle cx="75" cy="95" r="1" fill="#fff"/></g><g class="xb xb2"><circle cx="124" cy="98" r="7.5" fill="#ff6b8a" opacity=".35" filter="url(#xt3-blur)"/><circle cx="124" cy="98" r="3" fill="#ff6b8a"/><circle cx="123" cy="97" r="1" fill="#fff"/></g><g class="xb xb3"><circle cx="100" cy="116" r="7.5" fill="#ffd166" opacity=".35" filter="url(#xt3-blur)"/><circle cx="100" cy="116" r="3" fill="#ffd166"/><circle cx="99" cy="115" r="1" fill="#fff"/></g><g class="xb xb0"><circle cx="58" cy="134" r="7.5" fill="#7cf0ff" opacity=".35" filter="url(#xt3-blur)"/><circle cx="58" cy="134" r="3" fill="#7cf0ff"/><circle cx="57" cy="133" r="1" fill="#fff"/></g><g class="xb xb1"><circle cx="92" cy="142" r="7.5" fill="#ff6b8a" opacity=".35" filter="url(#xt3-blur)"/><circle cx="92" cy="142" r="3" fill="#ff6b8a"/><circle cx="91" cy="141" r="1" fill="#fff"/></g><g class="xb xb2"><circle cx="120" cy="138" r="7.5" fill="#ffd166" opacity=".35" filter="url(#xt3-blur)"/><circle cx="120" cy="138" r="3" fill="#ffd166"/><circle cx="119" cy="137" r="1" fill="#fff"/></g><g class="xb xb3"><circle cx="144" cy="132" r="7.5" fill="#7cf0ff" opacity=".35" filter="url(#xt3-blur)"/><circle cx="144" cy="132" r="3" fill="#7cf0ff"/><circle cx="143" cy="131" r="1" fill="#fff"/></g><g class="xb xb0"><circle cx="40" cy="178" r="7.5" fill="#ff6b8a" opacity=".35" filter="url(#xt3-blur)"/><circle cx="40" cy="178" r="3" fill="#ff6b8a"/><circle cx="39" cy="177" r="1" fill="#fff"/></g><g class="xb xb1"><circle cx="70" cy="186" r="7.5" fill="#ffd166" opacity=".35" filter="url(#xt3-blur)"/><circle cx="70" cy="186" r="3" fill="#ffd166"/><circle cx="69" cy="185" r="1" fill="#fff"/></g><g class="xb xb2"><circle cx="100" cy="180" r="7.5" fill="#7cf0ff" opacity=".35" filter="url(#xt3-blur)"/><circle cx="100" cy="180" r="3" fill="#7cf0ff"/><circle cx="99" cy="179" r="1" fill="#fff"/></g><g class="xb xb3"><circle cx="130" cy="186" r="7.5" fill="#ff6b8a" opacity=".35" filter="url(#xt3-blur)"/><circle cx="130" cy="186" r="3" fill="#ff6b8a"/><circle cx="129" cy="185" r="1" fill="#fff"/></g><g class="xb xb0"><circle cx="160" cy="178" r="7.5" fill="#ffd166" opacity=".35" filter="url(#xt3-blur)"/><circle cx="160" cy="178" r="3" fill="#ffd166"/><circle cx="159" cy="177" r="1" fill="#fff"/></g><g class="xb xb1"><circle cx="24" cy="218" r="7.5" fill="#7cf0ff" opacity=".35" filter="url(#xt3-blur)"/><circle cx="24" cy="218" r="3" fill="#7cf0ff"/><circle cx="23" cy="217" r="1" fill="#fff"/></g><g class="xb xb2"><circle cx="56" cy="216" r="7.5" fill="#ff6b8a" opacity=".35" filter="url(#xt3-blur)"/><circle cx="56" cy="216" r="3" fill="#ff6b8a"/><circle cx="55" cy="215" r="1" fill="#fff"/></g><g class="xb xb3"><circle cx="88" cy="212" r="7.5" fill="#ffd166" opacity=".35" filter="url(#xt3-blur)"/><circle cx="88" cy="212" r="3" fill="#ffd166"/><circle cx="87" cy="211" r="1" fill="#fff"/></g><g class="xb xb0"><circle cx="116" cy="214" r="7.5" fill="#7cf0ff" opacity=".35" filter="url(#xt3-blur)"/><circle cx="116" cy="214" r="3" fill="#7cf0ff"/><circle cx="115" cy="213" r="1" fill="#fff"/></g><g class="xb xb1"><circle cx="146" cy="218" r="7.5" fill="#ff6b8a" opacity=".35" filter="url(#xt3-blur)"/><circle cx="146" cy="218" r="3" fill="#ff6b8a"/><circle cx="145" cy="217" r="1" fill="#fff"/></g><g class="xb xb2"><circle cx="176" cy="216" r="7.5" fill="#ffd166" opacity=".35" filter="url(#xt3-blur)"/><circle cx="176" cy="216" r="3" fill="#ffd166"/><circle cx="175" cy="215" r="1" fill="#fff"/></g>
+<circle cx="86" cy="120" r="7" fill="url(#xt3-sph-e0313f)"/><ellipse cx="83.6" cy="117.4" rx="2.2" ry="1.4" fill="#fff" opacity=".85"/><circle cx="118" cy="160" r="7" fill="url(#xt3-sph-ffc13d)"/><ellipse cx="115.6" cy="157.4" rx="2.2" ry="1.4" fill="#fff" opacity=".85"/><circle cx="66" cy="166" r="7" fill="url(#xt3-sph-ffc13d)"/><ellipse cx="63.6" cy="163.4" rx="2.2" ry="1.4" fill="#fff" opacity=".85"/><circle cx="140" cy="192" r="7" fill="url(#xt3-sph-e0313f)"/><ellipse cx="137.6" cy="189.4" rx="2.2" ry="1.4" fill="#fff" opacity=".85"/><circle cx="102" cy="196" r="7" fill="url(#xt3-sph-4aa3ff)"/><ellipse cx="99.6" cy="193.4" rx="2.2" ry="1.4" fill="#fff" opacity=".85"/><circle cx="46" cy="202" r="7" fill="url(#xt3-sph-e0313f)"/><ellipse cx="43.6" cy="199.4" rx="2.2" ry="1.4" fill="#fff" opacity=".85"/><circle cx="158" cy="208" r="7" fill="url(#xt3-sph-4aa3ff)"/><ellipse cx="155.6" cy="205.4" rx="2.2" ry="1.4" fill="#fff" opacity=".85"/><circle cx="78" cy="150" r="7" fill="url(#xt3-sph-4aa3ff)"/><ellipse cx="75.6" cy="147.4" rx="2.2" ry="1.4" fill="#fff" opacity=".85"/>
+<g filter="url(#xt3-soft)"><path class="xstar" d="M100 12 L107 31 L126 31 L111 42 L117 61 L100 50 L83 61 L89 42 L74 31 L93 31 Z" fill="url(#xt3-gold)"/></g>
+<rect x="128" y="226" width="30" height="26" rx="3" fill="url(#xt3-gift)"/><rect x="141" y="226" width="4" height="26" fill="url(#xt3-gold)"/><rect x="128" y="234" width="30" height="4" fill="url(#xt3-gold)"/>
+</svg>
+
+<div class="w">
   <div>
     <h1><span>Ride.</span><span>Surf.</span><span>Live.</span><span class="sr" data-t="h1s">Location de scooters à Tamraght, Taghazout et Agadir</span></h1>
     <p data-t="hs">Des scooters prêts à rouler, livrés à ton hôtel. Casque, assurance et top case inclus.</p>
@@ -850,6 +891,202 @@ document.getElementById("ex").addEventListener("change", function(){ calc(); });
 <div id="xsnow" aria-hidden="true"></div>
 <script>
 (function(){var c=document.getElementById("xsnow");if(!c||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var n=Math.min(60,Math.round(innerWidth/22));for(var k=0;k<n;k++){var f=document.createElement("i");var sz=2+Math.random()*5;f.style.cssText="left:"+(Math.random()*100)+"%;--s:"+sz+"px;--d:"+(7+Math.random()*9)+"s;--dl:-"+(Math.random()*12)+"s;--x:"+(Math.random()*60-30)+"px";c.appendChild(f);}})();
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var cv=document.getElementById('x3dc');
+  if(!cv||!window.THREE||matchMedia('(max-width:700px)').matches===false) return;
+  var T=THREE, renderer;
+  try{renderer=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true});}catch(e){return;}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.toneMapping=T.NoToneMapping;
+  renderer.outputEncoding=T.sRGBEncoding;
+  cv.classList.add('on');
+  var fb=document.querySelector('.xtree'); if(fb) fb.style.display='none';
+
+  var scene=new T.Scene();
+  var cam=new T.PerspectiveCamera(30,1,0.1,100);
+  cam.position.set(0,1.3,9.4); cam.lookAt(0,0.45,0);
+  function size(){var w=cv.clientWidth,h=cv.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+  size();
+
+  // lighting: warm key, cool fill, golden rim, soft ambient
+  scene.add(new T.HemisphereLight(0xfff3d6,0x0b2a1a,0.5));
+  var key=new T.DirectionalLight(0xfff1d0,0.95); key.position.set(3.5,7,6); scene.add(key);
+  var fill=new T.DirectionalLight(0x8fd3ff,0.35); fill.position.set(-5,2,4); scene.add(fill);
+  var rim=new T.PointLight(0xffc857,1.6,16); rim.position.set(-2.5,3,-1.5); scene.add(rim);
+
+  // soft radial texture for glows and shadow
+  function radialTex(inner,outer){
+    var c=document.createElement('canvas'); c.width=c.height=128;
+    var g=c.getContext('2d'); var gr=g.createRadialGradient(64,64,0,64,64,64);
+    gr.addColorStop(0,inner); gr.addColorStop(1,outer); g.fillStyle=gr; g.fillRect(0,0,128,128);
+    var t=new T.CanvasTexture(c); return t;
+  }
+  var glowTex=radialTex('rgba(255,255,255,1)','rgba(255,255,255,0)');
+  var haloTex=radialTex('rgba(255,209,102,0.55)','rgba(255,209,102,0)');
+  var shadowTex=radialTex('rgba(0,0,0,0.5)','rgba(0,0,0,0)');
+
+  // backdrop halo
+  
+
+  var tree=new T.Group(); tree.position.y=-1.55; scene.add(tree);
+
+  // tiers with vertex-color gradient (dark base, lighter tips)
+  var tiers=[[0.2,1.2,1.7],[0.86,1.12,1.45],[1.46,1.06,1.2],[2.0,0.96,0.94],[2.5,0.82,0.64]];
+  var dark=new T.Color(0x021c10), light=new T.Color(0x1d8c4f);
+  var leafMat=new T.MeshStandardMaterial({vertexColors:true,roughness:0.62,metalness:0.0});
+  tiers.forEach(function(t){
+    var geo=new T.ConeGeometry(t[2],t[1],48,2,false);
+    var pos=geo.attributes.position, cols=[];
+    for(var j=0;j<pos.count;j++){var xv=pos.getX(j), zv=pos.getZ(j), rv=Math.sqrt(xv*xv+zv*zv); if(rv>0.001){var an=Math.atan2(zv,xv); var fac=1+0.035*Math.sin(an*13+pos.getY(j)*4)+0.015*Math.sin(an*29-pos.getY(j)*7); pos.setX(j,xv*fac); pos.setZ(j,zv*fac);} }
+    pos.needsUpdate=true;
+    for(var i=0;i<pos.count;i++){
+      var y=pos.getY(i); var f=(y+t[1]/2)/t[1];
+      var c=dark.clone().lerp(light,Math.min(1,Math.max(0,f*0.85+0.1)));var nv=0.85+0.3*Math.abs(Math.sin(i*12.9898));c.multiplyScalar(nv);
+      cols.push(c.r,c.g,c.b);
+    }
+    geo.setAttribute('color',new T.Float32BufferAttribute(cols,3));
+    var m=new T.Mesh(geo,leafMat); m.position.y=t[0]+t[1]/2; m.castShadow=false; tree.add(m);
+  });
+  function radiusAt(y){
+    var best=0;
+    for(var i=0;i<tiers.length;i++){var t=tiers[i];
+      if(y>=t[0]&&y<=t[0]+t[1]){var f=(y-t[0])/t[1]; var rv=t[2]*(1-f); if(rv>best) best=rv;} }
+    return best;
+  }
+
+  // trunk
+  var trunk=new T.Mesh(new T.CylinderGeometry(0.16,0.22,0.7,24),new T.MeshStandardMaterial({color:0x6b3d1e,roughness:0.85}));
+  trunk.position.y=0.0; tree.add(trunk);
+  // visible base: round wooden stand with a rim, sitting on the ground
+  var standMat=new T.MeshStandardMaterial({color:0x8a5a33,roughness:0.6,metalness:0.05});
+  var stand=new T.Mesh(new T.CylinderGeometry(0.95,1.05,0.36,48),standMat); stand.position.y=0.18; tree.add(stand);
+  var rimM=new T.Mesh(new T.TorusGeometry(0.98,0.05,12,48),new T.MeshStandardMaterial({color:0xf4b93e,metalness:0.8,roughness:0.25})); rimM.rotation.x=Math.PI/2; rimM.position.y=0.36; tree.add(rimM);
+
+  // star: extruded, glossy gold, with glow sprite
+  var sh=new T.Shape(); var R=0.42,r=0.18;
+  for(var k=0;k<10;k++){var a=Math.PI/2+k*Math.PI/5, rad=(k%2?r:R); var x=Math.cos(a)*rad,y=Math.sin(a)*rad; if(k===0) sh.moveTo(x,y); else sh.lineTo(x,y);} sh.closePath();
+  var sg=new T.ExtrudeGeometry(sh,{depth:0.1,bevelEnabled:true,bevelSize:0.04,bevelThickness:0.04,bevelSegments:3});
+  sg.center();
+  var starMat=new T.MeshStandardMaterial({color:0xffc83d,metalness:0.9,roughness:0.18,emissive:0xff9a00,emissiveIntensity:0.55});
+  var star=new T.Mesh(sg,starMat); star.position.set(0,3.5,0); tree.add(star);
+  var starGlow=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:0xffd166,transparent:true,opacity:0.55,depthWrite:false,blending:T.AdditiveBlending}));
+  starGlow.scale.set(1.2,1.2,1); starGlow.position.set(0,3.5,0.1); tree.add(starGlow);
+
+  // garland: gold tube spiralling down the tree
+  var pts=[]; var N=60;
+  for(var i=0;i<=N;i++){var f=i/N; var yy=3.25-f*2.85; var ang=f*Math.PI*9; var rr=radiusAt(yy)+0.06; pts.push(new T.Vector3(Math.cos(ang)*rr,yy,Math.sin(ang)*rr));}
+  var curve=new T.CatmullRomCurve3(pts);
+  var garland=new T.Mesh(new T.TubeGeometry(curve,220,0.025,8,false),new T.MeshStandardMaterial({color:0xf4b93e,metalness:0.85,roughness:0.25}));
+  tree.add(garland);
+
+  // ornaments, lights and small balls: placed only on the VISIBLE band of each tier
+  // (from its base up to the next tier's base), on the outer surface.
+  var ornCols=[0xd62b3d,0xf4b93e,0xdfe6ee,0x3a7bd5];
+  var ornMats=ornCols.map(function(c){return new T.MeshStandardMaterial({color:c,metalness:0.7,roughness:0.18});});
+  var seed=11; function rnd(){seed=(seed*16807)%2147483647; return seed/2147483647;}
+  var lights=[];
+  var lightCols=[0xffe08a,0x9ff0ff,0xff7a96];
+  function place(ti,f,ang,sz,mat,isLight){
+    var t=tiers[ti];
+    var y0=t[0], top=(ti<tiers.length-1)?tiers[ti+1][0]:(t[0]+t[1]);
+    var y=y0+f*(top-y0);
+    var rr=radiusAt(y)*0.98+0.02;
+    var x=Math.cos(ang)*rr, z=Math.sin(ang)*rr;
+    if(isLight){
+      var c=mat;
+      var lm=new T.MeshBasicMaterial({color:c});
+      var bulb=new T.Mesh(new T.SphereGeometry(0.07,14,10),lm);
+      bulb.position.set(x*1.04,y,z*1.04); tree.add(bulb);
+      var sp=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:c,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));
+      sp.scale.set(0.36,0.36,1); sp.position.copy(bulb.position); tree.add(sp);
+      lights.push({m:sp.material,b:lm,ph:rnd()*6.28});
+    }else{
+      var o=new T.Mesh(new T.SphereGeometry(sz,24,16),mat);
+      o.position.set(x*1.03,y,z*1.03); tree.add(o);
+    }
+  }
+  tiers.forEach(function(t,ti){
+    // big ornaments
+    var big=3+ti;
+    for(var n=0;n<big;n++){
+      place(ti,0.2+rnd()*0.6,(n/big)*Math.PI*2+rnd()*0.4,0.13,ornMats[(n+ti)%ornMats.length],false);
+    }
+    // lights
+    var lc=12+ti*3;
+    for(var k=0;k<lc;k++){
+      var fl=0.08+ (k%6)/6*0.85 + rnd()*0.05;
+      place(ti,fl,(k/lc)*Math.PI*2+rnd()*0.3,0,lightCols[(k+ti)%3],true);
+    }
+    // small balls
+    var sb=4+ti;
+    for(var m=0;m<sb;m++){
+      place(ti,0.15+rnd()*0.7,(m/sb)*Math.PI*2+rnd()*0.35,0.065,ornMats[(m+ti+1)%ornMats.length],false);
+    }
+  });
+
+  // gifts at the base
+  function gift(x,z,w,h,col,ribbon,baseY){
+    var g=new T.Group();
+    var bodyM=new T.MeshStandardMaterial({color:col,roughness:0.38,metalness:0.05});
+    var lidM=new T.MeshStandardMaterial({color:col,roughness:0.32,metalness:0.05});
+    var rm=new T.MeshStandardMaterial({color:ribbon,metalness:0.85,roughness:0.2,emissive:ribbon,emissiveIntensity:0.08});
+    var lidH=h*0.16;
+    // box body
+    var body=new T.Mesh(new T.BoxGeometry(w,h,w),bodyM); body.position.y=h/2; g.add(body);
+    // slightly wider lid on top
+    var lid=new T.Mesh(new T.BoxGeometry(w*1.08,lidH,w*1.08),lidM); lid.position.y=h+lidH/2; g.add(lid);
+    // ribbons across the body and lid (both directions)
+    var rw=w*0.13;
+    var ribV=new T.Mesh(new T.BoxGeometry(rw,h+lidH,w*1.02),rm); ribV.position.y=(h+lidH)/2; g.add(ribV);
+    var ribH=new T.Mesh(new T.BoxGeometry(w*1.02,h+lidH,rw),rm); ribH.position.y=(h+lidH)/2; g.add(ribH);
+    var lidRibV=new T.Mesh(new T.BoxGeometry(rw*1.05,lidH*1.05,w*1.12),rm); lidRibV.position.y=h+lidH/2; g.add(lidRibV);
+    var lidRibH=new T.Mesh(new T.BoxGeometry(w*1.12,lidH*1.05,rw*1.05),rm); lidRibH.position.y=h+lidH/2; g.add(lidRibH);
+    // bow: two loops and a knot
+    var loopG=new T.TorusGeometry(w*0.18,w*0.05,10,24);
+    var l1=new T.Mesh(loopG,rm); l1.position.y=h+lidH+w*0.12; l1.position.x=-w*0.2; l1.rotation.z=0.5; g.add(l1);
+    var l2=new T.Mesh(loopG,rm); l2.position.y=h+lidH+w*0.12; l2.position.x=w*0.2; l2.rotation.z=-0.5; g.add(l2);
+    var knot=new T.Mesh(new T.SphereGeometry(w*0.1,18,14),rm); knot.position.y=h+lidH+w*0.1; g.add(knot);
+    g.position.set(x,baseY,z);
+    scene.add(g);
+    return g;
+  }
+  var gy=-1.55+0.02;
+  gift(1.7,0.6,0.5,0.42,0xc8102e,0xf4b93e,gy);
+  gift(1.72,0.62,0.3,0.3,0xf4b93e,0xc8102e,gy+0.42*1.16); // stacked on the big one
+  gift(-1.6,0.9,0.38,0.32,0x1f6fb2,0xffffff,gy);
+  gift(0.9,1.3,0.28,0.24,0xf7c9d6,0xc8102e,gy);
+  gift(-0.5,1.6,0.34,0.3,0xffc13d,0xe0313f,gy);
+  gift(-1.2,-1.1,0.42,0.36,0x7b2cbf,0xf4b93e,gy);
+  gift(1.1,-1.2,0.3,0.26,0x2a9d8f,0xf4b93e,gy);
+  gift(-0.3,-1.5,0.26,0.22,0xe0313f,0xffffff,gy);
+  gift(-1.25,-1.1+0.0,0.2,0.18,0xf4b93e,0xe0313f,gy+0.36*1.16);
+
+  // ground shadow
+  var sh2=new T.Mesh(new T.PlaneGeometry(4.2,2.6),new T.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,opacity:0.8}));
+  sh2.rotation.x=-Math.PI/2; sh2.position.y=-1.56; scene.add(sh2);
+
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var t0=performance.now();
+  function frame(now){
+    var t=(now-t0)/1000;
+    if(!reduce){ tree.rotation.y=t*0.55; }
+    lights.forEach(function(L){
+      var v=0.45+0.4*(0.5+0.5*Math.sin(t*2.1+L.ph));
+      L.m.opacity=v; L.b.color.setScalar(0.6+0.4*v);
+    });
+    starMat.emissiveIntensity=0.45+0.25*Math.sin(t*1.5);
+    starGlow.material.opacity=0.45+0.2*Math.sin(t*1.5);
+    rim.intensity=1.3+0.5*Math.sin(t*1.0);
+    renderer.render(scene,cam);
+    if(!reduce) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  window.addEventListener('resize',function(){size(); if(reduce) renderer.render(scene,cam);});
+})();
 </script>
 </body>
 </html>
