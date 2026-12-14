@@ -244,6 +244,20 @@ input,select{width:100%;min-width:0;min-height:50px;background:var(--bg);border:
 .lgs .ar h4,.lgs .ar p{direction:rtl;text-align:right}
 
 @media(prefers-reduced-motion:reduce){.pb,.tier,.btn{animation:none;transition:none}html{scroll-behavior:auto}}
+
+/* Dark mode: restores the original dark look when the phone is in dark mode */
+@media(prefers-color-scheme:dark){
+:root{--bg:#0c1624;--card:#122338;--fg:#f6ecdb;--mut:#a3b1c2;--line:#233650;--sea:#12384a;--land:#1c2c3f;--nv:#0f2438;color-scheme:dark}
+html{background:#0c1624;color-scheme:dark}
+nav{background:rgba(15,36,56,.92);border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 40px rgba(8,18,32,.28);color:#fff}
+.brand small{color:#9fb0c6}
+.lk a{color:#d3dce6}.lk a:hover{background:rgba(255,255,255,.12);color:#fff}
+.lang{background:rgba(255,255,255,.12)}.lang button{color:#c3cfdc}.lang button.on{background:#fff;color:var(--nv)}.lang .lt{color:#fff}
+.fc{background:var(--nv);color:#fff;border-color:transparent}
+footer{background:var(--nv);color:#e9eef4}
+.chip{background:var(--nv);color:#fff}
+.pbox{background:linear-gradient(135deg,var(--nv) 30%,var(--tq));color:#fff}
+}
 </style>
 <style id="xmas">
 body{background-image:radial-gradient(circle at 10% 0%,rgba(163,20,43,.08),transparent 40%),radial-gradient(circle at 90% 100%,rgba(13,61,38,.10),transparent 45%)}
