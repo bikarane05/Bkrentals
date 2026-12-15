@@ -183,7 +183,7 @@ tr:last-child td{border-bottom:0}
           <div><label>ID card / passport</label><input id="c-id"></div>
           <div><label>Departure</label><input id="c-start" type="datetime-local"></div>
           <div><label>Return</label><input id="c-end" type="datetime-local"></div>
-          <div><label>Amount paid now (DH)</label><input id="c-paid" type="number" min="0" value="0"></div>
+          <div><label>Price (DH) — empty = automatic</label><input id="c-price" type="number" min="0" placeholder="auto"></div>
           <div><label class="chk"><input type="checkbox" id="c-deliv"> Delivery to Agadir (+50 DH)</label></div>
           <div class="full total" id="c-total"></div>
           <div class="full"><button class="btn" id="c-save">Save contract</button></div>
@@ -426,13 +426,16 @@ function drawContractForm(){
     const e=new Date(s); e.setDate(e.getDate()+1); $('c-end').value=localISO(e);
   }
 }
+function contractTotal(days){
+  const manual=$('c-price').value;
+  return manual!=='' ? Number(manual) : totalFor(days, $('c-deliv').checked);
+}
 function updateTotal(){
   const days=daysBetween($('c-start').value,$('c-end').value);
-  const total=totalFor(days, $('c-deliv').checked);
-  const paid=+$('c-paid').value||0;
-  $('c-total').innerHTML=`Days: <b>${days}</b> · Total: <b>${fmt(total)} DH</b> · Balance: <b>${fmt(Math.max(total-paid,0))} DH</b>`;
+  const total=contractTotal(days);
+  $('c-total').innerHTML=`Days: <b>${days}</b> · Total: <b>${fmt(total)} DH</b> · Balance: <b>${fmt(total)} DH</b>`;
 }
-['c-start','c-end','c-paid'].forEach(id=>$(id).addEventListener('input',updateTotal));
+['c-start','c-end','c-price'].forEach(id=>$(id).addEventListener('input',updateTotal));
 $('c-deliv').addEventListener('change',updateTotal);
 
 $('c-save').onclick = async () => {
@@ -444,14 +447,12 @@ $('c-save').onclick = async () => {
   const {data,error} = await sb.from('contracts').insert({
     bike_id:bid, name, phone:$('c-phone').value.trim()||null, cin:$('c-id').value.trim()||null,
     start_at:new Date($('c-start').value).toISOString(), end_at:new Date($('c-end').value).toISOString(),
-    days, total:totalFor(days,deliv), deliv, returned:false
+    days, total:contractTotal(days), deliv, returned:false
   }).select().single();
   if(error) return toast(error.message);
-  const paid=+$('c-paid').value||0;
-  if(paid>0) await sb.from('payments').insert({contract_id:data.id, amount:paid});
   await sb.from('bikes').update({status:'out'}).eq('id',bid);
   ['c-name','c-phone','c-id'].forEach(i=>$(i).value='');
-  $('c-paid').value=0; $('c-deliv').checked=false; $('c-start').value=''; $('c-end').value='';
+  $('c-price').value=''; $('c-deliv').checked=false; $('c-start').value=''; $('c-end').value='';
   toast('Contract saved');
   await loadAll();
   document.querySelector('aside nav button[data-t="s-home"]').click();
