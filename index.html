@@ -2,11 +2,48 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-TET4XZXMQK"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TET4XZXMQK');gtag('config','AW-18458584158');</script>
-<script>gtag('event','conversion',{'send_to':'AW-18458584158/jEalCKHrlsMdEN7I3uFE'});</script>
-<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
-<script defer src="/_vercel/insights/script.js"></script>
+<script>
+/* Cookie consent loader: no tracking tool is loaded until the visitor agrees. */
+(function(){
+  var KEY="bkCookies",GA="G-TET4XZXMQK",AW="AW-18458584158",AWC="AW-18458584158/jEalCKHrlsMdEN7I3uFE",YEAR=365*864e5;
+  var on={g:false,a:false,m:false};
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments)}
+  window.gtag=gtag;
+  function read(){try{var d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&typeof d==="object"&&Date.now()-d.t<YEAR)return d}catch(e){}return null}
+  function loadGtag(c){
+    if(on.g)return;on.g=true;
+    gtag("consent","default",{analytics_storage:c.a?"granted":"denied",ad_storage:c.m?"granted":"denied",ad_user_data:c.m?"granted":"denied",ad_personalization:c.m?"granted":"denied"});
+    var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA;document.head.appendChild(s);
+    gtag("js",new Date());
+  }
+  function apply(c){
+    if(c.a&&!on.a){
+      loadGtag(c);gtag("config",GA);on.a=true;
+      window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+      var v=document.createElement("script");v.defer=true;v.src="/_vercel/insights/script.js";document.head.appendChild(v);
+    }
+    if(c.m&&!on.m){loadGtag(c);gtag("config",AW);gtag("event","conversion",{send_to:AWC});on.m=true}
+    if(on.g&&(on.a||on.m)){gtag("consent","update",{analytics_storage:c.a?"granted":"denied",ad_storage:c.m?"granted":"denied",ad_user_data:c.m?"granted":"denied",ad_personalization:c.m?"granted":"denied"})}
+  }
+  function clearCookies(){
+    var names=document.cookie.split(";").map(function(x){return x.split("=")[0].trim()}).filter(function(n){return /^(_ga|_gid|_gat|_gcl|_gac|__utm|IDE|test_cookie)/.test(n)});
+    var host=location.hostname.split("."),doms=["",location.hostname];
+    for(var i=1;i<host.length-1;i++)doms.push("."+host.slice(i).join("."));
+    if(host.length>1)doms.push("."+host.slice(-2).join("."));
+    names.forEach(function(n){doms.forEach(function(d){document.cookie=n+"=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/"+(d?";domain="+d:"")})});
+  }
+  window.bkCookies={read:read,
+    save:function(a,m){
+      var prev={a:on.a,m:on.m},c={a:a?1:0,m:m?1:0,t:Date.now(),v:1};
+      try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}
+      if((prev.a&&!c.a)||(prev.m&&!c.m)){clearCookies();location.reload();return c}   // something was switched off: reload so it really stops
+      if(!c.a&&!c.m)clearCookies();
+      apply(c);return c;
+    }};
+  var st=read();if(st)apply(st);
+})();
+</script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -246,6 +283,41 @@ input,select{width:100%;min-width:0;min-height:50px;background:var(--bg);border:
 
 @media(prefers-reduced-motion:reduce){.pb,.tier,.btn{animation:none;transition:none}html{scroll-behavior:auto}}
 
+
+/* Cookie banner */
+.ckb{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:70;display:none;justify-content:center;pointer-events:none}
+.ckb.on{display:flex}
+.ckc{pointer-events:auto;width:min(520px,100%);max-height:84svh;overflow:auto;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 30px 80px -12px rgba(8,18,32,.5),0 2px 10px rgba(8,18,32,.12);animation:ckin .5s cubic-bezier(.2,1,.3,1) both;-webkit-overflow-scrolling:touch}
+@keyframes ckin{from{transform:translateY(24px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.ckc h2{margin:0 0 8px;font-size:18px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:12px}
+.ckic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(43,143,208,.14);color:var(--or)}
+.ckic svg{width:23px;height:23px;display:block}
+.ckc p{margin:0 0 16px;color:var(--mut);font-size:13.5px;line-height:1.6}
+.ckc p button{color:var(--or);text-decoration:underline;text-underline-offset:2px;background:none;border:0;padding:0;font:inherit;font-weight:600;cursor:pointer}
+.ckopt{display:block;margin:0 0 16px;border:1px solid var(--line);border-radius:16px;padding:2px 14px;background:var(--bg)}
+.ckopt[hidden]{display:none}
+.cko{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.cko:last-child{border-bottom:0}
+.cko span{display:grid;gap:3px}
+.cko b{font-size:14.5px;font-weight:650}
+.cko small{color:var(--mut);font-size:12.5px;line-height:1.45}
+.ckc label.cko{display:flex;margin:0;color:var(--fg);font-size:14px;font-weight:400}
+.ckc .cko b{color:var(--fg)}
+.ckc .cko input[type=checkbox]{width:44px;height:26px;min-width:44px;min-height:26px;max-height:26px;padding:0;border:0;box-shadow:none;border-radius:99px;flex:none}
+.cko input{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:26px;border-radius:99px;background:#c3ccd6;position:relative;cursor:pointer;transition:background .2s;margin:0}
+.cko input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.cko input:checked{background:var(--or)}
+.cko input:checked::after{transform:translateX(18px)}
+.cko input:disabled{opacity:.55;cursor:not-allowed}
+.ckbt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ckbt .btn{width:100%;height:46px;padding:0 12px;margin:0;display:grid;place-items:center;text-align:center;font-size:14.5px;font-weight:600;border-radius:99px;line-height:1}
+.ckbt .ghost{border:1.5px solid var(--line);background:var(--bg);color:var(--fg)}
+.ckbt #cksave{grid-column:1/-1}
+.ckbt .ckl{grid-column:1/-1;background:none;border:0;color:var(--mut);font-size:13.5px;font-weight:600;padding:8px;cursor:pointer;border-radius:10px}
+.ckbt .ckl::after{content:" ›"}
+.ckbt .ckl:hover{color:var(--fg)}
+.ckbt [hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.ckc{animation:none}}
 /* Dark mode: restores the original dark look when the phone is in dark mode */
 @media(prefers-color-scheme:dark){
 :root{--bg:#0c1624;--card:#122338;--fg:#f6ecdb;--mut:#a3b1c2;--line:#233650;--sea:#12384a;--land:#1c2c3f;--nv:#0f2438;color-scheme:dark}
@@ -439,19 +511,19 @@ html:not([lang="fr"]):not([lang="de"]):not([lang="es"]):not([lang="it"]) .hp-tl[
   <h2 data-t="gh">Où aller en scooter ?</h2><p class="lead" data-t="gl">Nos idées de balades autour de Taghazout et d'Agadir, toutes faisables en scooter.</p>
   <p class="sw" data-t="gs">Glisse →</p>
   <div class="spots">
-    <div class="spot"><div class="sph"><img src="img/spot-paradise-valley.jpg" alt="Paradise Valley" width="800" height="600" loading="lazy" onload="this.closest('.spot').classList.add('ph')" onerror="this.remove();this.parentNode.classList.add('ne')"><b>🌴</b></div><em>🌴</em><h3>Paradise Valley</h3><span class="tg" data-t="sptn">Nature</span><p data-t="sp1">Piscines naturelles et palmiers au creux des gorges. Pense à ton maillot.</p><a href="https://www.google.com/maps/dir/?api=1&destination=Paradise+Valley%2C+Agadir%2C+Morocco" target="_blank" rel="noopener" data-t="gb">Itinéraire →</a></div>
-    <div class="spot"><div class="sph"><img src="img/spot-banana-beach.jpg" alt="Banana Beach" width="800" height="600" loading="lazy" onload="this.closest('.spot').classList.add('ph')" onerror="this.remove();this.parentNode.classList.add('ne')"><b>🏖️</b></div><em>🏖️</em><h3>Banana Beach</h3><span class="tg" data-t="sptb">Plage</span><p data-t="sp2">Plage détente au bord de l'océan, parfaite pour une pause.</p><a href="https://www.google.com/maps/dir/?api=1&destination=Banana+Beach%2C+Taghazout%2C+Morocco" target="_blank" rel="noopener" data-t="gb">Itinéraire →</a></div>
-    <div class="spot"><div class="sph"><img src="img/spot-imourane.jpg" alt="Imourane" width="800" height="600" loading="lazy" onload="this.closest('.spot').classList.add('ph')" onerror="this.remove();this.parentNode.classList.add('ne')"><b>🌊</b></div><em>🌊</em><h3>Imourane</h3><span class="tg" data-t="sptb">Plage</span><p data-t="sp3">Plage et spot de surf près de Taghazout.</p><a href="https://www.google.com/maps/dir/?api=1&destination=Imourane+Beach%2C+Taghazout%2C+Morocco" target="_blank" rel="noopener" data-t="gb">Itinéraire →</a></div>
-    <div class="spot"><div class="sph"><img src="img/spot-anchor-point.jpg" alt="Anchor Point" width="800" height="600" loading="lazy" onload="this.closest('.spot').classList.add('ph')" onerror="this.remove();this.parentNode.classList.add('ne')"><b>🏄</b></div><em>🏄</em><h3>Anchor Point</h3><span class="tg" data-t="spts">Surf</span><p data-t="sp4">Un des spots de surf les plus célèbres du Maroc, beau à regarder même sans planche.</p><a href="https://www.google.com/maps/dir/?api=1&destination=Anchor+Point%2C+Taghazout%2C+Morocco" target="_blank" rel="noopener" data-t="gb">Itinéraire →</a></div>
-    <div class="spot"><div class="sph"><img src="img/spot-aghroud.jpg" alt="Aghroud" width="800" height="600" loading="lazy" onload="this.closest('.spot').classList.add('ph')" onerror="this.remove();this.parentNode.classList.add('ne')"><b>🤙</b></div><em>🤙</em><h3>Aghroud</h3><span class="tg" data-t="spts">Surf</span><p data-t="sp5">Spot de surf sur la côte au nord d'Agadir.</p><a href="https://www.google.com/maps/dir/?api=1&destination=Aghroud%2C+Taghazout%2C+Morocco" target="_blank" rel="noopener" data-t="gb">Itinéraire →</a></div>
-    <div class="spot"><div class="sph"><img src="img/spot-timlaline.jpg" alt="Timlaline" width="800" height="600" loading="lazy" onload="this.closest('.spot').classList.add('ph')" onerror="this.remove();this.parentNode.classList.add('ne')"><b>🌅</b></div><em>🌅</em><h3>Timlaline</h3><span class="tg" data-t="sptc">Coucher de soleil</span><p data-t="sp6">Le bon endroit pour un coucher de soleil sur l'Atlantique.</p><a href="https://maps.app.goo.gl/tbDsntDhwxtDMDJk8?g_st=ic" target="_blank" rel="noopener" data-t="gb">Itinéraire →</a></div>
-    <div class="spot"><div class="sph"><img src="img/spot-aourir.jpg" alt="Aourir" width="800" height="600" loading="lazy" onload="this.closest('.spot').classList.add('ph')" onerror="this.remove();this.parentNode.classList.add('ne')"><b>🍲</b></div><em>🍲</em><h3>Aourir</h3><span class="tg" data-t="sptf">Cuisine</span><p data-t="sp7">Arrête-toi à Aourir pour un bon tajine marocain.</p><a href="https://www.google.com/maps/dir/?api=1&destination=Tajine+restaurant%2C+Aourir%2C+Morocco" target="_blank" rel="noopener" data-t="gb">Itinéraire →</a></div>
-    <div class="spot"><div class="sph"><img src="img/spot-souk-el-had.jpg" alt="Souk El Had" width="800" height="600" loading="lazy" onload="this.closest('.spot').classList.add('ph')" onerror="this.remove();this.parentNode.classList.add('ne')"><b>🛍️</b></div><em>🛍️</em><h3>Souk El Had</h3><span class="tg" data-t="sptm">Souk</span><p data-t="sp8">Le grand marché d'Agadir : épices, artisanat, fruits et légumes.</p><a href="https://www.google.com/maps/dir/?api=1&destination=Souk+El+Had%2C+Agadir%2C+Morocco" target="_blank" rel="noopener" data-t="gb">Itinéraire →</a></div>
-    <div class="spot"><div class="sph"><img src="img/spot-agadir-oufella.jpg" alt="Agadir Oufella" width="800" height="600" loading="lazy" onload="this.closest('.spot').classList.add('ph')" onerror="this.remove();this.parentNode.classList.add('ne')"><b>🏰</b></div><em>🏰</em><h3>Agadir Oufella</h3><span class="tg" data-t="sptv">Vue</span><p data-t="sp9">La vieille kasbah d'Agadir, sur la colline, avec une vue sur toute la ville et la baie.</p><a href="https://www.google.com/maps/dir/?api=1&destination=Agadir+Oufella%2C+Agadir%2C+Morocco" target="_blank" rel="noopener" data-t="gb">Itinéraire →</a></div>
-    <div class="spot"><div class="sph"><img src="img/spot-marina-agadir.jpg" alt="Marina d'Agadir" width="800" height="600" loading="lazy" onload="this.closest('.spot').classList.add('ph')" onerror="this.remove();this.parentNode.classList.add('ne')"><b>⛵</b></div><em>⛵</em><h3>Marina d'Agadir</h3><span class="tg" data-t="sptp">Promenade</span><p data-t="sp10">Le port de plaisance : promenade, cafés et restaurants face aux bateaux.</p><a href="https://www.google.com/maps/dir/?api=1&destination=Marina+Agadir%2C+Morocco" target="_blank" rel="noopener" data-t="gb">Itinéraire →</a></div>
-    <div class="spot"><div class="sph"><img src="img/spot-tamraght-beach.jpg" alt="Tamraght Beach" width="800" height="600" loading="lazy" onload="this.closest('.spot').classList.add('ph')" onerror="this.remove();this.parentNode.classList.add('ne')"><b>🏖️</b></div><em>🏖️</em><h3>Tamraght Beach</h3><span class="tg" data-t="sptb">Plage</span><p data-t="sp11">Plage de Tamraght, dans un village de surf tranquille, idéale pour une pause.</p><a href="https://www.google.com/maps/dir/?api=1&destination=Tamraght+Beach%2C+Morocco" target="_blank" rel="noopener" data-t="gb">Itinéraire →</a></div>
-    <div class="spot"><div class="sph"><img src="img/spot-taghazout.jpg" alt="Taghazout" width="800" height="600" loading="lazy" onload="this.closest('.spot').classList.add('ph')" onerror="this.remove();this.parentNode.classList.add('ne')"><b>🏘️</b></div><em>🏘️</em><h3>Taghazout</h3><span class="tg" data-t="sptl">Village</span><p data-t="sp12">Le village de surf : cafés, boutiques de surf et ambiance détendue.</p><a href="https://www.google.com/maps/dir/?api=1&destination=Taghazout%2C+Morocco" target="_blank" rel="noopener" data-t="gb">Itinéraire →</a></div>
-    <div class="spot"><div class="sph"><img src="img/spot-cap-ghir.jpg" alt="Cap Ghir" width="800" height="600" loading="lazy" onload="this.closest('.spot').classList.add('ph')" onerror="this.remove();this.parentNode.classList.add('ne')"><b>🗼</b></div><em>🗼</em><h3>Cap Ghir</h3><span class="tg" data-t="sptn">Nature</span><p data-t="sp13">Un cap sauvage avec falaises et phare, pour une belle balade à la journée.</p><a href="https://www.google.com/maps/dir/?api=1&destination=Cap+Ghir%2C+Morocco" target="_blank" rel="noopener" data-t="gb">Itinéraire →</a></div>
+    <div class="spot"><div class="sph"><img src="img/spot-paradise-valley.jpg" alt="Paradise Valley" width="800" height="600" loading="lazy" onload="this.closest('.spot').classList.add('ph')" onerror="var p=this.parentNode;this.remove();if(p)p.classList.add('ne')"><b>🌴</b></div><em>🌴</em><h3>Paradise Valley</h3><span class="tg" data-t="sptn">Nature</span><p data-t="sp1">Piscines naturelles et palmiers au creux des gorges. Pense à ton maillot.</p><a href="https://www.google.com/maps/dir/?api=1&destination=Paradise+Valley%2C+Agadir%2C+Morocco" target="_blank" rel="noopener" data-t="gb">Itinéraire →</a></div>
+    <div class="spot"><div class="sph"><img src="img/spot-banana-beach.jpg" alt="Banana Beach" width="800" height="600" loading="lazy" onload="this.closest('.spot').classList.add('ph')" onerror="var p=this.parentNode;this.remove();if(p)p.classList.add('ne')"><b>🏖️</b></div><em>🏖️</em><h3>Banana Beach</h3><span class="tg" data-t="sptb">Plage</span><p data-t="sp2">Plage détente au bord de l'océan, parfaite pour une pause.</p><a href="https://www.google.com/maps/dir/?api=1&destination=Banana+Beach%2C+Taghazout%2C+Morocco" target="_blank" rel="noopener" data-t="gb">Itinéraire →</a></div>
+    <div class="spot"><div class="sph"><img src="img/spot-imourane.jpg" alt="Imourane" width="800" height="600" loading="lazy" onload="this.closest('.spot').classList.add('ph')" onerror="var p=this.parentNode;this.remove();if(p)p.classList.add('ne')"><b>🌊</b></div><em>🌊</em><h3>Imourane</h3><span class="tg" data-t="sptb">Plage</span><p data-t="sp3">Plage et spot de surf près de Taghazout.</p><a href="https://www.google.com/maps/dir/?api=1&destination=Imourane+Beach%2C+Taghazout%2C+Morocco" target="_blank" rel="noopener" data-t="gb">Itinéraire →</a></div>
+    <div class="spot"><div class="sph"><img src="img/spot-anchor-point.jpg" alt="Anchor Point" width="800" height="600" loading="lazy" onload="this.closest('.spot').classList.add('ph')" onerror="var p=this.parentNode;this.remove();if(p)p.classList.add('ne')"><b>🏄</b></div><em>🏄</em><h3>Anchor Point</h3><span class="tg" data-t="spts">Surf</span><p data-t="sp4">Un des spots de surf les plus célèbres du Maroc, beau à regarder même sans planche.</p><a href="https://www.google.com/maps/dir/?api=1&destination=Anchor+Point%2C+Taghazout%2C+Morocco" target="_blank" rel="noopener" data-t="gb">Itinéraire →</a></div>
+    <div class="spot"><div class="sph"><img src="img/spot-aghroud.jpg" alt="Aghroud" width="800" height="600" loading="lazy" onload="this.closest('.spot').classList.add('ph')" onerror="var p=this.parentNode;this.remove();if(p)p.classList.add('ne')"><b>🤙</b></div><em>🤙</em><h3>Aghroud</h3><span class="tg" data-t="spts">Surf</span><p data-t="sp5">Spot de surf sur la côte au nord d'Agadir.</p><a href="https://www.google.com/maps/dir/?api=1&destination=Aghroud%2C+Taghazout%2C+Morocco" target="_blank" rel="noopener" data-t="gb">Itinéraire →</a></div>
+    <div class="spot"><div class="sph"><img src="img/spot-timlaline.jpg" alt="Timlaline" width="800" height="600" loading="lazy" onload="this.closest('.spot').classList.add('ph')" onerror="var p=this.parentNode;this.remove();if(p)p.classList.add('ne')"><b>🌅</b></div><em>🌅</em><h3>Timlaline</h3><span class="tg" data-t="sptc">Coucher de soleil</span><p data-t="sp6">Le bon endroit pour un coucher de soleil sur l'Atlantique.</p><a href="https://maps.app.goo.gl/tbDsntDhwxtDMDJk8?g_st=ic" target="_blank" rel="noopener" data-t="gb">Itinéraire →</a></div>
+    <div class="spot"><div class="sph"><img src="img/spot-aourir.jpg" alt="Aourir" width="800" height="600" loading="lazy" onload="this.closest('.spot').classList.add('ph')" onerror="var p=this.parentNode;this.remove();if(p)p.classList.add('ne')"><b>🍲</b></div><em>🍲</em><h3>Aourir</h3><span class="tg" data-t="sptf">Cuisine</span><p data-t="sp7">Arrête-toi à Aourir pour un bon tajine marocain.</p><a href="https://www.google.com/maps/dir/?api=1&destination=Tajine+restaurant%2C+Aourir%2C+Morocco" target="_blank" rel="noopener" data-t="gb">Itinéraire →</a></div>
+    <div class="spot"><div class="sph"><img src="img/spot-souk-el-had.jpg" alt="Souk El Had" width="800" height="600" loading="lazy" onload="this.closest('.spot').classList.add('ph')" onerror="var p=this.parentNode;this.remove();if(p)p.classList.add('ne')"><b>🛍️</b></div><em>🛍️</em><h3>Souk El Had</h3><span class="tg" data-t="sptm">Souk</span><p data-t="sp8">Le grand marché d'Agadir : épices, artisanat, fruits et légumes.</p><a href="https://www.google.com/maps/dir/?api=1&destination=Souk+El+Had%2C+Agadir%2C+Morocco" target="_blank" rel="noopener" data-t="gb">Itinéraire →</a></div>
+    <div class="spot"><div class="sph"><img src="img/spot-agadir-oufella.jpg" alt="Agadir Oufella" width="800" height="600" loading="lazy" onload="this.closest('.spot').classList.add('ph')" onerror="var p=this.parentNode;this.remove();if(p)p.classList.add('ne')"><b>🏰</b></div><em>🏰</em><h3>Agadir Oufella</h3><span class="tg" data-t="sptv">Vue</span><p data-t="sp9">La vieille kasbah d'Agadir, sur la colline, avec une vue sur toute la ville et la baie.</p><a href="https://www.google.com/maps/dir/?api=1&destination=Agadir+Oufella%2C+Agadir%2C+Morocco" target="_blank" rel="noopener" data-t="gb">Itinéraire →</a></div>
+    <div class="spot"><div class="sph"><img src="img/spot-marina-agadir.jpg" alt="Marina d'Agadir" width="800" height="600" loading="lazy" onload="this.closest('.spot').classList.add('ph')" onerror="var p=this.parentNode;this.remove();if(p)p.classList.add('ne')"><b>⛵</b></div><em>⛵</em><h3>Marina d'Agadir</h3><span class="tg" data-t="sptp">Promenade</span><p data-t="sp10">Le port de plaisance : promenade, cafés et restaurants face aux bateaux.</p><a href="https://www.google.com/maps/dir/?api=1&destination=Marina+Agadir%2C+Morocco" target="_blank" rel="noopener" data-t="gb">Itinéraire →</a></div>
+    <div class="spot"><div class="sph"><img src="img/spot-tamraght-beach.jpg" alt="Tamraght Beach" width="800" height="600" loading="lazy" onload="this.closest('.spot').classList.add('ph')" onerror="var p=this.parentNode;this.remove();if(p)p.classList.add('ne')"><b>🏖️</b></div><em>🏖️</em><h3>Tamraght Beach</h3><span class="tg" data-t="sptb">Plage</span><p data-t="sp11">Plage de Tamraght, dans un village de surf tranquille, idéale pour une pause.</p><a href="https://www.google.com/maps/dir/?api=1&destination=Tamraght+Beach%2C+Morocco" target="_blank" rel="noopener" data-t="gb">Itinéraire →</a></div>
+    <div class="spot"><div class="sph"><img src="img/spot-taghazout.jpg" alt="Taghazout" width="800" height="600" loading="lazy" onload="this.closest('.spot').classList.add('ph')" onerror="var p=this.parentNode;this.remove();if(p)p.classList.add('ne')"><b>🏘️</b></div><em>🏘️</em><h3>Taghazout</h3><span class="tg" data-t="sptl">Village</span><p data-t="sp12">Le village de surf : cafés, boutiques de surf et ambiance détendue.</p><a href="https://www.google.com/maps/dir/?api=1&destination=Taghazout%2C+Morocco" target="_blank" rel="noopener" data-t="gb">Itinéraire →</a></div>
+    <div class="spot"><div class="sph"><img src="img/spot-cap-ghir.jpg" alt="Cap Ghir" width="800" height="600" loading="lazy" onload="this.closest('.spot').classList.add('ph')" onerror="var p=this.parentNode;this.remove();if(p)p.classList.add('ne')"><b>🗼</b></div><em>🗼</em><h3>Cap Ghir</h3><span class="tg" data-t="sptn">Nature</span><p data-t="sp13">Un cap sauvage avec falaises et phare, pour une belle balade à la journée.</p><a href="https://www.google.com/maps/dir/?api=1&destination=Cap+Ghir%2C+Morocco" target="_blank" rel="noopener" data-t="gb">Itinéraire →</a></div>
   </div>
   <p class="note" data-t="gn">Roule prudemment et garde ton casque. Le scooter est le meilleur moyen de tout voir.</p>
   <div class="cta" style="max-width:420px"><button class="btn" type="button" data-open="cap" data-t="bk">Réserver</button></div>
@@ -647,7 +719,7 @@ html:not([lang="fr"]):not([lang="de"]):not([lang="es"]):not([lang="it"]) #faq .f
 <footer><div class="w">
   <b>BK Moto</b>
   <div><a href="tel:+212671688844">+212 671-688844</a> · <a href="https://instagram.com/location_moto_bk" target="_blank" rel="noopener">@location_moto_bk</a></div>
-  <div class="lg"><button class="lgb" type="button" data-legal="pp" data-t="pp">Politique de confidentialité</button><button class="lgb" type="button" data-legal="tos" data-t="tos">Conditions d'utilisation</button><button class="lgb" type="button" data-legal="ml" data-t="ml">Mentions légales</button></div>
+  <div class="lg"><button class="lgb" type="button" data-legal="pp" data-t="pp">Politique de confidentialité</button><button class="lgb" type="button" data-legal="tos" data-t="tos">Conditions d'utilisation</button><button class="lgb" type="button" data-legal="ml" data-t="ml">Mentions légales</button><button class="lgb" type="button" id="ckset">Paramètres des cookies</button></div>
   <p class="kwl" style="font-size:12px;opacity:.7;margin:10px 0 0;line-height:1.7">Location scooter Taghazout · Location scooter Tamraght · Location scooter Agadir · Louer scooter Taghazout · Location moto Taghazout · Scooter rental Morocco · Livraison hôtel Taghazout · BK Moto</p>
 <p class="copy" data-t="cp">© 2026 BK Moto. Tous droits réservés.</p>
 </div></footer>
@@ -1141,6 +1213,75 @@ document.getElementById("ex").addEventListener("change", function(){ calc(); });
   document.getElementById("pvx").addEventListener("click",close);
   ov.addEventListener("click",function(e){if(e.target===ov)close();});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
+})();
+</script>
+
+<div class="ckb" id="ckb" role="dialog" aria-modal="false" aria-labelledby="ckt">
+  <div class="ckc">
+    <h2 id="ckt"><span class="ckic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10 3.6 3.6 0 0 1-3.8-3.4A3.6 3.6 0 0 1 14.8 5 3.6 3.6 0 0 1 12 2z"/><circle cx="8.4" cy="9.6" r="1.5" fill="#fff"/><circle cx="12.2" cy="15.4" r="1.5" fill="#fff"/><circle cx="16.4" cy="12.6" r="1.2" fill="#fff"/><circle cx="7.6" cy="14.6" r="1" fill="#fff"/></svg></span><span id="cktt"></span></h2>
+    <p id="ckp"></p>
+    <div class="ckopt" id="ckopt" hidden>
+      <label class="cko"><span><b id="ck1"></b><small id="ck1d"></small></span><input type="checkbox" checked disabled></label>
+      <label class="cko"><span><b id="ck2"></b><small id="ck2d"></small></span><input type="checkbox" id="cka"></label>
+      <label class="cko"><span><b id="ck3"></b><small id="ck3d"></small></span><input type="checkbox" id="ckm"></label>
+    </div>
+    <div class="ckbt">
+      <button class="btn" type="button" id="ckacc"></button>
+      <button class="btn ghost" type="button" id="ckrej"></button>
+      <button class="btn" type="button" id="cksave" hidden></button>
+      <button class="ckl" type="button" id="ckcus"></button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var C=window.bkCookies;if(!C)return;
+  var I={
+    fr:{t:"Cookies",p:"Nous utilisons des outils de mesure pour améliorer le site. Tu peux accepter, refuser ou choisir. Sans ton accord, aucun outil de suivi n'est chargé.",acc:"Tout accepter",rej:"Tout refuser",cus:"Personnaliser",sav:"Enregistrer mon choix",set:"Paramètres des cookies",pp:"Politique de confidentialité",
+        n:"Nécessaires",nd:"Langue et choix des cookies. Toujours actifs.",a:"Mesure d'audience",ad:"Google Analytics et Vercel Analytics mesurent les visites.",m:"Publicité",md:"Google Ads mesure si les visites mènent à des réservations."},
+    en:{t:"Cookies",p:"We use measurement tools to improve the site. You can accept, refuse or choose. Without your consent, no tracking tool is loaded.",acc:"Accept all",rej:"Refuse all",cus:"Customize",sav:"Save my choice",set:"Cookie settings",pp:"Privacy policy",
+        n:"Necessary",nd:"Language and cookie choice. Always on.",a:"Analytics",ad:"Google Analytics and Vercel Analytics measure visits.",m:"Advertising",md:"Google Ads measures whether visits lead to bookings."},
+    de:{t:"Cookies",p:"Wir nutzen Messwerkzeuge, um die Website zu verbessern. Du kannst zustimmen, ablehnen oder auswählen. Ohne deine Zustimmung wird kein Tracking-Tool geladen.",acc:"Alle akzeptieren",rej:"Alle ablehnen",cus:"Anpassen",sav:"Auswahl speichern",set:"Cookie-Einstellungen",pp:"Datenschutzerklärung",
+        n:"Notwendig",nd:"Sprache und Cookie-Auswahl. Immer aktiv.",a:"Analyse",ad:"Google Analytics und Vercel Analytics messen die Besuche.",m:"Werbung",md:"Google Ads misst, ob Besuche zu Buchungen führen."},
+    es:{t:"Cookies",p:"Usamos herramientas de medición para mejorar el sitio. Puedes aceptar, rechazar o elegir. Sin tu consentimiento no se carga ninguna herramienta de seguimiento.",acc:"Aceptar todo",rej:"Rechazar todo",cus:"Personalizar",sav:"Guardar mi elección",set:"Ajustes de cookies",pp:"Política de privacidad",
+        n:"Necesarias",nd:"Idioma y elección de cookies. Siempre activas.",a:"Analítica",ad:"Google Analytics y Vercel Analytics miden las visitas.",m:"Publicidad",md:"Google Ads mide si las visitas llevan a reservas."},
+    it:{t:"Cookie",p:"Usiamo strumenti di misurazione per migliorare il sito. Puoi accettare, rifiutare o scegliere. Senza il tuo consenso non viene caricato alcuno strumento di tracciamento.",acc:"Accetta tutto",rej:"Rifiuta tutto",cus:"Personalizza",sav:"Salva la mia scelta",set:"Impostazioni cookie",pp:"Informativa sulla privacy",
+        n:"Necessari",nd:"Lingua e scelta sui cookie. Sempre attivi.",a:"Analisi",ad:"Google Analytics e Vercel Analytics misurano le visite.",m:"Pubblicità",md:"Google Ads misura se le visite portano a prenotazioni."}
+  };
+  function L(){var l=(document.documentElement.lang||"fr").slice(0,2);return I[l]||I.en}
+  var box=document.getElementById("ckb"),opt=document.getElementById("ckopt"),cka=document.getElementById("cka"),ckm=document.getElementById("ckm"),
+      acc=document.getElementById("ckacc"),rej=document.getElementById("ckrej"),cus=document.getElementById("ckcus"),sav=document.getElementById("cksave"),
+      setb=document.getElementById("ckset"),p=document.getElementById("ckp");
+  var custom=false;
+  function txt(){
+    var T=L();
+    document.getElementById("cktt").textContent=T.t;
+    p.textContent=T.p+" ";
+    var pp=document.querySelector('[data-legal="pp"]');
+    if(pp){var b=document.createElement("button");b.type="button";b.textContent=T.pp;b.onclick=function(){pp.click()};p.appendChild(b)}
+    acc.textContent=T.acc;rej.textContent=T.rej;sav.textContent=T.sav;cus.textContent=T.cus;
+    document.getElementById("ck1").textContent=T.n;document.getElementById("ck1d").textContent=T.nd;
+    document.getElementById("ck2").textContent=T.a;document.getElementById("ck2d").textContent=T.ad;
+    document.getElementById("ck3").textContent=T.m;document.getElementById("ck3d").textContent=T.md;
+    if(setb)setb.textContent=T.set;
+  }
+  function view(){
+    opt.hidden=!custom;sav.hidden=!custom;acc.hidden=custom;rej.hidden=custom;cus.hidden=custom;
+  }
+  function open(editing){
+    var st=C.read();cka.checked=!!(st&&st.a);ckm.checked=!!(st&&st.m);
+    custom=!!editing;txt();view();box.classList.add("on");
+  }
+  function close(){box.classList.remove("on")}
+  acc.onclick=function(){C.save(true,true);close()};
+  rej.onclick=function(){C.save(false,false);close()};
+  cus.onclick=function(){custom=true;view()};
+  sav.onclick=function(){C.save(cka.checked,ckm.checked);close()};
+  if(setb)setb.onclick=function(){open(true)};
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&box.classList.contains("on")&&C.read())close()});
+  txt();
+  new MutationObserver(function(){txt()}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  if(!C.read())setTimeout(function(){open(false)},700);
 })();
 </script>
 </body>
