@@ -1,0 +1,7 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/book", "destination": "/index.html" },
+    { "source": "/prices", "destination": "/index.html" }
+  ]
+}
