@@ -1,6 +1,11 @@
 {
   "rewrites": [
     { "source": "/book", "destination": "/" },
-    { "source": "/prices", "destination": "/" }
+    { "source": "/prices", "destination": "/" },
+    { "source": "/fr", "destination": "/" },
+    { "source": "/en", "destination": "/" },
+    { "source": "/de", "destination": "/" },
+    { "source": "/es", "destination": "/" },
+    { "source": "/it", "destination": "/" }
   ]
 }
