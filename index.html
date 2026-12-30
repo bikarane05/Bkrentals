@@ -1148,6 +1148,16 @@ document.getElementById("ex").addEventListener("change", function(){ calc(); });
 })();
 </script>
 
-
+<script>
+(function(){
+  var p = location.pathname.replace(/\/+$/, "");
+  if (p === "/prices") {
+    var el = document.getElementById("tarifs");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  } else if (p === "/book") {
+    if (typeof openM === "function") openM("cap");
+  }
+})();
+</script>
 </body>
 </html>
