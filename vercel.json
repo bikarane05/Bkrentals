@@ -1,11 +1,26 @@
 {
-  "rewrites": [
-    { "source": "/book", "destination": "/" },
-    { "source": "/prices", "destination": "/" },
-    { "source": "/fr", "destination": "/" },
-    { "source": "/en", "destination": "/" },
-    { "source": "/de", "destination": "/" },
-    { "source": "/es", "destination": "/" },
-    { "source": "/it", "destination": "/" }
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/fr",
+      "permanent": false
+    },
+    {
+      "source": "/index.html",
+      "destination": "/fr",
+      "permanent": true
+    },
+    {
+      "source": "/book",
+      "destination": "/fr",
+      "permanent": true
+    },
+    {
+      "source": "/prices",
+      "destination": "/fr",
+      "permanent": true
+    }
   ]
 }
