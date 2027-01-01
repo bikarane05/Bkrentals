@@ -4,22 +4,22 @@
   "redirects": [
     {
       "source": "/",
-      "destination": "/fr",
+      "destination": "/en",
       "permanent": false
     },
     {
       "source": "/index.html",
-      "destination": "/fr",
+      "destination": "/en",
       "permanent": true
     },
     {
       "source": "/book",
-      "destination": "/fr",
+      "destination": "/en",
       "permanent": true
     },
     {
       "source": "/prices",
-      "destination": "/fr",
+      "destination": "/en",
       "permanent": true
     }
   ]
